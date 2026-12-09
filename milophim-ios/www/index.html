@@ -1,0 +1,3384 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#242933" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="MILOPHIM" />
+<title>MILOPHIM</title>
+<link id="faviconLink" rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link id="appleTouchIcon" rel="apple-touch-icon" href="./apple-icon.jpg" />
+<link id="appManifestLink" rel="manifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" />
+<style>
+:root{
+  --bg:#242933;
+  --bg2:#1e232c;
+  --card:#2e3441;
+  --border:rgba(255,255,255,.1);
+  --text:#f3f5fa;
+  --muted:#a6b0c3;
+  --accent:#3d6df2;
+  --ny:#e05297;
+  --ok:#16a34a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark}
+body{
+  font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at top,#323947 0%,var(--bg) 52%,var(--bg2) 100%);
+  color:var(--text);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+
+header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(36,41,51,.88);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:12px 24px;
+  padding-top:calc(12px + env(safe-area-inset-top,0px));
+}
+.header-inner{
+  max-width:1360px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  text-decoration:none;color:#fff;font-weight:800;font-size:20px;letter-spacing:.4px;
+}
+.brand-logo{width:34px;height:34px;border-radius:10px;object-fit:cover;background:#1a1f28}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-pill{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  padding:8px 13px;border-radius:999px;font-size:13px;font-weight:600;transition:.18s;
+}
+.nav-pill:hover{background:rgba(255,255,255,.14)}
+.nav-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.nav-pill.ny-pill.active{background:var(--ny);border-color:var(--ny);color:#fff}
+.nav-pill.party-pill.connected{background:rgba(22,163,74,.24);border-color:rgba(74,222,128,.55);color:#8ef0ba}
+.nav-pill.profile-pill{background:rgba(61,109,242,.18);border-color:rgba(61,109,242,.45);color:#dce6ff}
+
+.search-wrap{position:relative}
+#searchInput{
+  background:rgba(255,255,255,.08);border:1px solid var(--border);
+  border-radius:999px;padding:8px 15px;font-size:13.5px;min-width:210px;outline:none;transition:.18s;
+}
+#searchInput:focus{border-color:var(--accent);background:rgba(255,255,255,.12)}
+.search-history-pop{
+  position:fixed;z-index:45;display:none;
+  background:#282e3a;border:1px solid var(--border);border-radius:14px;
+  box-shadow:0 16px 36px rgba(0,0,0,.45);padding:8px;
+}
+.search-history-pop.open{display:block}
+.search-hist-head{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 6px;font-size:11.5px;color:var(--muted)}
+.search-hist-item{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:9px;font-size:13px;cursor:pointer}
+.search-hist-item:hover{background:rgba(255,255,255,.08)}
+.search-hist-del{background:transparent;border:0;color:var(--muted);font-size:11.5px;padding:2px 6px}
+
+.page{max-width:1360px;margin:0 auto;padding-bottom:36px}
+.tabs{display:flex;gap:8px;padding:16px 24px 10px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  background:rgba(255,255,255,.07);border:1px solid var(--border);
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;transition:.16s;
+}
+.tab:hover{background:rgba(255,255,255,.14)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.genre-bar{display:flex;gap:8px;padding:0 24px 16px;overflow-x:auto;scrollbar-width:none}
+.genre-bar::-webkit-scrollbar{display:none}
+.chip{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600;color:#d6dce8;white-space:nowrap;transition:.16s;
+}
+.chip:hover{background:rgba(255,255,255,.12)}
+.chip.active{background:#fff;color:#1b2028;border-color:#fff}
+.chip.gacha-chip{background:linear-gradient(135deg,rgba(224,82,151,.25),rgba(61,109,242,.25));border-color:rgba(224,82,151,.5);color:#ffd6ea}
+
+.banner{
+  position:relative;margin:4px 24px 22px;height:310px;border-radius:22px;overflow:hidden;
+  background:#1c212a;border:1px solid var(--border);box-shadow:0 20px 44px rgba(0,0,0,.38);
+}
+.banner-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.12)}
+.banner-main{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.banner-overlay{
+  position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,rgba(22,26,34,.92) 0%,rgba(22,26,34,.45) 55%,rgba(22,26,34,.15) 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:28px;gap:10px;
+}
+.banner-tag{
+  align-self:flex-start;background:rgba(61,109,242,.28);border:1px solid rgba(120,160,255,.45);
+  color:#dce6ff;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.banner-overlay h3{font-size:26px;font-weight:800;line-height:1.25;max-width:560px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{
+  background:rgba(255,255,255,.1);border:1px solid var(--border);
+  padding:9px 16px;border-radius:12px;font-size:13.5px;font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.16s;
+}
+.btn:hover{background:rgba(255,255,255,.18)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.on{background:rgba(22,163,74,.25);border-color:rgba(74,222,128,.55);color:#9ef5be}
+.btn.ny-on{background:rgba(224,82,151,.25);border-color:rgba(244,114,182,.6);color:#ffd1e8}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.section{margin-bottom:24px}
+.section-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 24px 12px;flex-wrap:wrap;
+}
+.section-title-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.section-title{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sync-pill{font-size:11.5px;color:#8ef0ba;background:rgba(22,163,74,.18);border:1px solid rgba(74,222,128,.35);padding:3px 9px;border-radius:999px}
+.section-controls{display:flex;align-items:center;gap:8px}
+.period-switch{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:999px;padding:2px}
+.period-btn{background:transparent;border:0;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted)}
+.period-btn.active{background:var(--accent);color:#fff}
+.row-nav{display:flex;gap:6px}
+.row-nav-btn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--border);font-size:17px;line-height:1}
+.row-nav-btn:disabled{opacity:.35;cursor:default}
+.clear-row-btn{background:transparent;border:1px solid var(--border);padding:4px 10px;border-radius:999px;font-size:12px;color:var(--muted)}
+
+.row{
+  display:grid;grid-auto-flow:column;grid-auto-columns:168px;gap:14px;
+  padding:0 24px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.row::-webkit-scrollbar{display:none}
+.row.expanded-grid,.movie-grid{
+  display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
+  gap:16px;padding:0 24px 12px;overflow:visible;
+}
+
+.movie-card{
+  position:relative;scroll-snap-align:start;background:var(--card);
+  border:1px solid var(--border);border-radius:15px;overflow:hidden;
+  cursor:pointer;transition:transform .18s,border-color .18s;
+}
+.movie-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.28)}
+.movie-card img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#1c212a}
+.movie-title{
+  padding:9px 10px;font-size:13px;font-weight:700;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:46px;
+}
+.src-badge{
+  position:absolute;top:8px;right:8px;z-index:2;
+  background:rgba(20,24,32,.82);border:1px solid rgba(255,255,255,.16);
+  padding:2px 7px;border-radius:7px;font-size:10.5px;font-weight:700;color:#dce6ff;
+}
+.rank-badge{
+  position:absolute;top:8px;left:8px;z-index:2;
+  background:rgba(20,24,32,.86);border:1px solid rgba(255,255,255,.2);
+  padding:2px 8px;border-radius:7px;font-size:11px;font-weight:800;color:#fff;
+}
+.rank-badge.top-1{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#fde68a}
+.rank-badge.top-2{background:linear-gradient(135deg,#94a3b8,#64748b)}
+.rank-badge.top-3{background:linear-gradient(135deg,#b45309,#78350f)}
+.remove-hist-btn{
+  position:absolute;top:8px;left:8px;z-index:3;width:24px;height:24px;border-radius:50%;
+  background:rgba(20,24,32,.86);border:1px solid rgba(255,255,255,.22);font-size:11px;font-weight:700;
+}
+.remove-hist-btn:hover{background:#dc2626;border-color:#dc2626}
+.movie-card .bar{position:absolute;left:0;right:0;bottom:46px;height:4px;background:rgba(0,0,0,.6)}
+.movie-card .bar i{display:block;height:100%;background:var(--accent)}
+
+.skel-card{background:var(--card);border:1px solid var(--border);border-radius:15px;overflow:hidden}
+.skel-poster{aspect-ratio:2/3;background:linear-gradient(90deg,#2a303c 25%,#353c4b 50%,#2a303c 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+.skel-line{height:14px;margin:12px 10px;border-radius:6px;background:#353c4b}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.load-more-wrap{display:flex;justify-content:center;padding:12px 24px 28px}
+.subpage{padding-top:18px}
+.subpage-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:0 24px 16px;margin-bottom:16px;border-bottom:1px solid var(--border);
+}
+.subpage-title{font-size:21px;font-weight:800}
+.subpage-sub{font-size:13px;color:var(--muted);margin-top:3px}
+.empty{
+  max-width:520px;margin:24px auto;padding:24px;text-align:center;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;
+  display:flex;flex-direction:column;gap:12px;align-items:center;
+}
+
+.backup-box{
+  margin:0 24px 18px;padding:14px 16px;border-radius:16px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:10px;
+}
+.backup-box textarea{
+  width:100%;min-height:74px;background:rgba(18,22,29,.7);border:1px solid var(--border);
+  border-radius:11px;padding:10px;font-size:12px;resize:vertical;outline:none;
+}
+
+.modal{
+  position:fixed;inset:0;z-index:50;display:none;
+  background:rgba(12,15,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:18px;overflow-y:auto;align-items:center;justify-content:center;
+}
+.modal.open{display:flex}
+.sheet{
+  width:100%;max-width:860px;background:#272d39;border:1px solid var(--border);
+  border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);
+  display:grid;grid-template-columns:150px 1fr;gap:16px 20px;max-height:90vh;overflow-y:auto;
+}
+.sheet > img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:#1a1f28}
+.sheet h2{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:6px;letter-spacing:-.01em}
+.meta{font-size:13px;color:var(--muted);margin-bottom:4px}
+
+.sheet.love-sheet{grid-template-columns:1fr;text-align:center;max-width:620px}
+.love-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.love-photo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.love-caption{font-size:18px;font-weight:800;color:#ffd6ea}
+.love-actions{display:flex;justify-content:center;gap:10px}
+
+.party-card{
+  width:100%;max-width:460px;background:#272d39;border:1px solid var(--border);
+  border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55);
+}
+.party-status{font-size:13px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);color:var(--muted)}
+.party-status.ok{background:rgba(22,163,74,.2);color:#9ef5be;border:1px solid rgba(74,222,128,.4)}
+.party-card input{
+  flex:1;background:rgba(18,22,29,.75);border:1px solid var(--border);
+  border-radius:11px;padding:9px 12px;font-size:14px;outline:none;
+}
+.profile-list{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto}
+.profile-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+}
+.profile-row.active{background:rgba(61,109,242,.22);border-color:rgba(110,152,255,.65)}
+.profile-info{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer}
+.profile-avatar{
+  width:34px;height:34px;border-radius:50%;background:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;
+}
+
+.source-switch{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.source-switch-label{font-size:12.5px;color:var(--muted);font-weight:700}
+.source-pill{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);
+  border:1px solid var(--border);padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:700;
+}
+.source-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.source-ms{font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.35)}
+.source-ms.fast{color:#86efac}
+.source-ms.mid{color:#fde047}
+.source-ms.slow{color:#fca5a5}
+
+.eps-box{
+  grid-column:1/-1;background:rgba(18,22,29,.55);border:1px solid var(--border);
+  border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;
+}
+.eps-group-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.ep-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+.ep-pill{
+  position:relative;flex-shrink:0;min-width:44px;padding:7px 11px;border-radius:10px;
+  background:rgba(255,255,255,.08);border:1px solid var(--border);font-size:12.5px;font-weight:700;overflow:hidden;
+}
+.ep-pill:hover{background:rgba(255,255,255,.16)}
+.ep-pill.watched{opacity:.55}
+.ep-pill.watching{border-color:var(--accent);background:rgba(61,109,242,.24);color:#fff}
+.ep-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.45)}
+.ep-prog i{display:block;height:100%;background:#60a5fa}
+
+.note-box{
+  grid-column:1/-1;background:rgba(18,22,29,.55);border:1px solid var(--border);
+  border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;
+}
+.note-box textarea{
+  width:100%;min-height:66px;background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:11px;padding:9px 11px;font-size:14px;resize:vertical;outline:none;
+}
+.note-box textarea:focus{border-color:rgba(61,109,242,.75)}
+.desc{grid-column:1/-1;font-size:13.5px;line-height:1.58;color:#d6dce8}
+.sheet .btns{grid-column:1/-1}
+
+#player{padding:0;background:#0a0d12;flex-direction:column;justify-content:space-between;overflow:hidden}
+.player-top{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));
+  background:linear-gradient(180deg,rgba(10,13,18,.92),transparent);z-index:55;transition:opacity .25s;
+}
+#playerBody{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.video-stage{position:relative;display:flex;align-items:center;justify-content:center;background:#000}
+.video-stage video{width:100%;height:100%;object-fit:contain;background:#000}
+
+.net-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  background:rgba(22,163,74,.2);border:1px solid rgba(74,222,128,.4);font-size:11.5px;font-weight:700;color:#9ef5be;
+}
+.net-dot{width:7px;height:7px;border-radius:50%;background:#4ade80}
+.net-pill.warn{background:rgba(234,179,8,.2);border-color:rgba(250,204,21,.45);color:#fef08a}
+.net-pill.warn .net-dot{background:#facc15}
+.net-pill.bad{background:rgba(220,38,38,.22);border-color:rgba(248,113,113,.45);color:#fecaca}
+.net-pill.bad .net-dot{background:#f87171}
+
+.player-bottom{
+  width:100%;display:flex;flex-direction:column;gap:8px;
+  padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(0deg,rgba(10,13,18,.95),rgba(10,13,18,.75) 75%,transparent);
+  z-index:55;transition:opacity .25s;
+}
+#player.ui-hidden .player-top,#player.ui-hidden .player-bottom{opacity:0;pointer-events:none}
+
+.custom-controls{
+  display:flex;align-items:center;gap:8px;background:rgba(30,35,44,.88);
+  border:1px solid var(--border);border-radius:14px;padding:8px 12px;
+}
+.ctrl-btn{background:rgba(255,255,255,.1);border:0;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.ctrl-btn:hover{background:rgba(255,255,255,.2)}
+.ctrl-seek{flex:1;min-width:60px;accent-color:var(--accent);cursor:pointer}
+.ctrl-vol{width:68px;accent-color:var(--accent);cursor:pointer}
+.ctrl-time{font-size:11.5px;color:#d6dce8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctrl-select{background:rgba(255,255,255,.1);border:0;border-radius:8px;padding:5px 7px;font-size:11.5px;font-weight:700}
+.ctrl-select option{background:#1e232c;color:#fff}
+
+#playerSources,#eps{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
+#playerSources::-webkit-scrollbar,#eps::-webkit-scrollbar{display:none}
+
+.seek-toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:65;
+  background:rgba(20,24,32,.88);border:1px solid rgba(255,255,255,.2);
+  padding:10px 18px;border-radius:999px;font-size:14px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+.seek-toast.show{opacity:1}
+
+.party-react-bar{display:none;align-items:center;gap:6px;align-self:flex-start;background:rgba(30,35,44,.85);border:1px solid var(--border);padding:4px 8px;border-radius:999px}
+.party-react-bar.show{display:inline-flex}
+.react-btn{background:transparent;border:0;font-size:17px;padding:2px 5px;transition:transform .12s}
+.react-btn:active{transform:scale(1.3)}
+.embed-sync-warn{font-size:11.5px;color:#fde047;padding:0 6px}
+
+.reaction-stage{position:fixed;right:18px;bottom:145px;width:90px;height:240px;pointer-events:none;z-index:62;overflow:hidden}
+.floating-emoji{position:absolute;bottom:0;font-size:26px;animation:floatUp 2.3s ease-out forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1;transform:translateY(-25px) scale(1.1)}100%{transform:translateY(-220px) scale(.9);opacity:0}}
+
+.party-unlock-btn{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:64;display:none;
+  background:var(--accent);border:2px solid #fff;padding:13px 20px;border-radius:999px;
+  font-size:14.5px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.6);
+}
+.party-unlock-btn.show{display:inline-flex}
+
+.next-ep-countdown{
+  position:fixed;right:18px;bottom:140px;z-index:63;display:none;align-items:center;gap:8px;
+  background:rgba(24,29,38,.94);border:1px solid rgba(110,152,255,.5);
+  padding:10px 14px;border-radius:14px;font-size:12.5px;font-weight:700;
+}
+.next-ep-countdown.show{display:flex}
+
+.mobile-dock{display:none}
+
+@media (max-width:600px){
+  body{background:var(--bg);padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#242933;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+  .banner-bg{display:none}
+  .brand{font-size:17px;gap:8px}
+  .brand-logo{width:28px;height:28px}
+  .header-actions{gap:6px}
+  .header-actions .nav-pill:not(.profile-pill){display:none}
+  #searchInput{font-size:16px;padding:8px 12px;min-width:118px}
+  .tabs{padding:10px 14px 8px}
+  .genre-bar{padding:0 14px 12px}
+  .banner{margin:4px 14px 14px;border-radius:16px;box-shadow:none;height:230px}
+  .banner-overlay{padding:16px}
+  .banner-overlay h3{font-size:20px}
+  .section-header{padding:0 14px 10px}
+  .section-title{font-size:16px}
+  .row{padding:0 14px 6px;gap:10px;grid-auto-columns:132px}
+  .row.expanded-grid,.movie-grid{padding:0 14px 10px;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .subpage-bar,.backup-box{margin-left:14px;margin-right:14px}
+  .subpage-bar{padding-left:0;padding-right:0}
+  .sheet{grid-template-columns:96px 1fr;gap:12px;padding:16px}
+  .sheet.love-sheet{padding:16px;gap:12px}
+  .love-photos{gap:10px}
+  .custom-controls{gap:6px;padding:7px 9px}
+  .ctrl-btn,.ctrl-select{padding:5px 7px;font-size:11px}
+  .ctrl-vol{display:none}
+
+  .mobile-dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:35;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:#2b313d;
+    border-top:1px solid var(--border);
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  }
+  .dock-btn{
+    background:transparent;border:0;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:5px 4px;border-radius:12px;font-size:11px;font-weight:700;
+  }
+  .dock-btn span.dock-ico{font-size:16px;line-height:1.1}
+  .dock-btn.active{background:rgba(61,109,242,.22);color:#fff}
+  .dock-btn.ny.active{background:rgba(224,82,151,.22);color:#ffd6ea}
+  .dock-btn.party.connected{color:#8ef0ba}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#home" id="brandHome">
+      <img id="brandLogo" class="brand-logo" alt="MILOPHIM" />
+      <span>MILOPHIM</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="nav-pill profile-pill" id="openProfileBtn">👤 Milo</button>
+      <button type="button" class="nav-pill party-pill" id="openPartyBtn">👥 Xem chung</button>
+      <button type="button" class="nav-pill" id="openFavoritesPageBtn">Danh sách của tôi</button>
+      <button type="button" class="nav-pill ny-pill" id="openOvaltinePageBtn">Phim của ovaltine</button>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Tìm tên phim..." aria-label="Tìm phim" autocomplete="off" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="search-history-pop" id="searchHistoryPop"></div>
+
+<div class="page" id="homeView">
+  <div class="tabs" id="bannerTabs"></div>
+  <div class="banner" id="bannerBox"></div>
+  <div class="genre-bar" id="genreBar"></div>
+  <div id="categoriesContainer"></div>
+  <div class="load-more-wrap" id="loadMoreWrap" hidden>
+    <button class="btn" id="loadMoreBtn">Tải thêm phim</button>
+  </div>
+</div>
+
+<div class="page subpage" id="favoritesView" hidden>
+  <div class="subpage-bar">
+    <div>
+      <div class="subpage-title" id="favoritesPageTitle">Danh sách của tôi</div>
+      <div class="subpage-sub" id="favoritesSub">Các phim yêu thích bạn đã lưu</div>
+    </div>
+    <button type="button" class="btn" id="favBackHomeBtn">← Trang chủ</button>
+  </div>
+  <div class="backup-box" id="backupBox">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <div>
+        <strong style="font-size:13.5px" id="backupOwnerLabel">Sao lưu & Khôi phục dữ liệu (Hồ sơ: Milo)</strong>
+        <div id="backupMetaHint" style="font-size:12px;color:var(--muted);margin-top:2px">Chưa có bản sao lưu gần đây</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="exportBackupBtn">Xuất JSON</button>
+        <button type="button" class="btn" id="copyBackupBtn">Copy mã</button>
+        <button type="button" class="btn primary" id="importBackupBtn">Khôi phục</button>
+      </div>
+    </div>
+    <textarea id="backupTextarea" placeholder="Bấm 'Xuất JSON' để tạo mã sao lưu của hồ sơ hiện tại, hoặc dán mã JSON vào đây rồi bấm 'Khôi phục'..."></textarea>
+  </div>
+  <div id="favoritesResultsContainer"></div>
+</div>
+
+<div class="page subpage" id="ovaltineView" hidden>
+  <div class="subpage-bar">
+    <div>
+      <div class="subpage-title">Phim của ovaltine</div>
+      <div class="subpage-sub" id="ovaltineSub">Các phim yêu thích của ny đã lưu</div>
+    </div>
+    <button type="button" class="btn" id="ovaltineBackHomeBtn">← Trang chủ</button>
+  </div>
+  <div id="ovaltineResultsContainer"></div>
+</div>
+
+<div class="page subpage" id="searchView" hidden>
+  <div class="subpage-bar">
+    <div>
+      <div class="subpage-title" id="searchPageTitle">Kết quả tìm kiếm</div>
+      <div class="subpage-sub" id="searchPageSub"></div>
+    </div>
+    <button type="button" class="btn" id="backHomeBtn">← Quay lại trang chủ</button>
+  </div>
+  <div id="searchResultsContainer"></div>
+</div>
+
+<nav class="mobile-dock" aria-label="Điều hướng nhanh">
+  <button type="button" class="dock-btn active" id="dockHomeBtn"><span class="dock-ico">🏠</span><span>Trang chủ</span></button>
+  <button type="button" class="dock-btn party" id="dockPartyBtn"><span class="dock-ico">👥</span><span>Xem chung</span></button>
+  <button type="button" class="dock-btn" id="dockFavBtn"><span class="dock-ico">📌</span><span>Danh sách</span></button>
+  <button type="button" class="dock-btn ny" id="dockNyBtn"><span class="dock-ico">💗</span><span>Ovaltine</span></button>
+</nav>
+
+<div class="modal" id="detail"><div class="sheet" id="sheet"></div></div>
+
+<div class="modal" id="profileModal">
+  <div class="party-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="font-size:17px;font-weight:800">Hồ sơ người xem trên máy này</h3>
+      <button type="button" class="btn" id="closeProfileBtn">Đóng</button>
+    </div>
+    <div style="font-size:12.5px;color:var(--muted);line-height:1.45">
+      Mỗi hồ sơ lưu riêng <b>lịch sử Xem tiếp, tiến độ từng giây, danh sách yêu thích & ghi chú phim</b> ngay trên thiết bị này.
+    </div>
+    <div class="profile-list" id="profileList"></div>
+    <div style="display:flex;gap:8px">
+      <input id="newProfileInput" type="text" maxlength="20" placeholder="Tên hồ sơ mới (VD: Anh, Em, Khách)..." />
+      <button type="button" class="btn primary" id="addProfileBtn">+ Tạo</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="partyModal">
+  <div class="party-card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 style="font-size:17px;font-weight:800">Phòng Xem Chung (Watch Party)</h3>
+      <button type="button" class="btn" id="closePartyBtn">Đóng</button>
+    </div>
+    <div class="party-status" id="partyStatus">Chưa kết nối phòng. Tạo phòng hoặc nhập mã phòng của người kia.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn primary" id="createRoomBtn">+ Tạo phòng mới</button>
+      <button type="button" class="btn" id="copyRoomBtn" hidden>Copy mã phòng</button>
+      <button type="button" class="btn" id="leaveRoomBtn" hidden>Rời phòng</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input id="joinRoomInput" type="text" placeholder="Nhập mã phòng (VD: MILO-1234)..." />
+      <button type="button" class="btn primary" id="joinRoomBtn">Vào phòng</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);line-height:1.45">
+      💡 <b>Mẹo đồng bộ tua:</b> Chọn nguồn phát trực tiếp (<b>PHIMAPI</b>, <b>NGUONC</b> hoặc <b>VSMOV</b>) để đồng bộ Tua/Phát/Dừng chính xác từng giây. Nguồn nhúng iframe (như XINK) chỉ đồng bộ được đổi tập và thả cảm xúc.
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="player">
+  <div class="player-top">
+    <span id="playingTitle" style="font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+    <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
+      <span class="net-pill" id="playerNetBadge" style="display:none"><i class="net-dot"></i><span id="playerNetText">-- Mbps</span></span>
+      <span id="playerPartyBadge" style="font-size:11.5px;color:#8ef0ba;display:none">● Sync</span>
+      <button class="btn" id="closePlayerBtn">Đóng</button>
+    </div>
+  </div>
+  <div id="playerBody"></div>
+  <div class="reaction-stage" id="reactionStage"></div>
+  <button type="button" class="party-unlock-btn" id="partyUnlockBtn">▶ Chạm để phát & đồng bộ với phòng</button>
+  <div class="next-ep-countdown" id="nextEpCountdown">
+    <span id="nextEpCountdownText">Tập tiếp theo sau 5s...</span>
+    <button type="button" class="btn primary" id="nextEpNowBtn" style="padding:5px 10px;font-size:12px">Chuyển ngay</button>
+    <button type="button" class="btn" id="nextEpCancelBtn" style="padding:5px 10px;font-size:12px">Hủy</button>
+  </div>
+  <div class="seek-toast" id="seekToast"></div>
+  <div class="player-bottom">
+    <div class="party-react-bar" id="partyReactBar">
+      <button type="button" class="react-btn" data-emoji="❤️">❤️</button>
+      <button type="button" class="react-btn" data-emoji="😂">😂</button>
+      <button type="button" class="react-btn" data-emoji="😭">😭</button>
+      <button type="button" class="react-btn" data-emoji="😱">😱</button>
+      <button type="button" class="react-btn" data-emoji="🔥">🔥</button>
+      <span class="embed-sync-warn" id="embedSyncWarn" hidden>Nguồn nhúng: hãy chọn PHIMAPI / NGUONC / VSMOV để đồng bộ tua</span>
+    </div>
+    <div id="customControls" class="custom-controls" style="display:none">
+      <button class="ctrl-btn" id="ctrlPrevEpBtn" title="Tập trước" hidden>⏮</button>
+      <button class="ctrl-btn" id="ctrlBack10Btn" title="Lùi 10 giây">-10s</button>
+      <button class="ctrl-btn" id="ctrlPlayBtn">▶</button>
+      <button class="ctrl-btn" id="ctrlFwd10Btn" title="Tới 10 giây">+10s</button>
+      <button class="ctrl-btn" id="ctrlSkipIntroBtn" title="Bỏ qua đoạn mở đầu (+85s)">+85s</button>
+      <button class="ctrl-btn" id="ctrlNextEpBtn" title="Tập tiếp theo" hidden>⏭</button>
+      <input type="range" class="ctrl-seek" id="ctrlSeek" min="0" max="100" step="0.1" value="0" aria-label="Tua video" />
+      <span class="ctrl-time" id="ctrlTime">0:00 / 0:00</span>
+      <select class="ctrl-select" id="ctrlSpeed" title="Tốc độ phát" aria-label="Tốc độ phát">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+      <select class="ctrl-select" id="ctrlSleep" title="Hẹn giờ tắt" aria-label="Hẹn giờ tắt">
+        <option value="0" selected>Tắt hẹn giờ</option>
+        <option value="15">15 phút</option>
+        <option value="30">30 phút</option>
+        <option value="60">60 phút</option>
+      </select>
+      <button class="ctrl-btn" id="ctrlMuteBtn">🔊</button>
+      <input type="range" class="ctrl-vol" id="ctrlVol" min="0" max="1" step="0.05" value="1" aria-label="Âm lượng" />
+      <button class="ctrl-btn" id="ctrlFsBtn" title="Toàn màn hình">⛶</button>
+    </div>
+    <div id="playerSources"></div>
+    <div id="eps"></div>
+  </div>
+</div>
+
+<script>
+const _loadedScripts = new Map();
+function loadScriptOnce(src) {
+  if (_loadedScripts.has(src)) return _loadedScripts.get(src);
+  const p = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = () => resolve(true);
+    s.onerror = () => reject(new Error("Không tải được script: " + src));
+    document.head.appendChild(s);
+  });
+  _loadedScripts.set(src, p);
+  return p;
+}
+const ensureHlsLib = () => window.Hls ? Promise.resolve(true) : loadScriptOnce("https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js");
+const ensurePeerLib = () => window.Peer ? Promise.resolve(true) : loadScriptOnce("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js");
+
+const CONFIG = {
+  FAVICON_URL: "./favicon.svg",
+  APPLE_APP_ICON_URL: "./apple-icon.jpg",
+  LOGO_URL: "./logo.webp",
+  BANNER_IMG_URL: "./banner.webp",
+  BANNER_VIDEO_URL: "./banner-video.mp4",
+  BANNER_VIDEO_ROTATE: -90,
+  BANNER_DETAIL_PHOTOS: ["./detail-1.webp", "./detail-2.webp"],
+  BANNER_DETAIL_MESSAGE: "milo yêu ovaltine nhất trên đời 💗",
+  BANNER_ONLY_HOME: true,
+  BANNER_CUSTOM_TAG: "18/11/2026",
+  BANNER_CUSTOM_TITLE: "milo 💗 olvantine",
+  WORKER_PROXY_URL: "https://blue-sun-b653.adbestlol664.workers.dev",
+  OPTIMIZE_POSTERS_WITH_PROXY: false,
+  REQUEST_TIMEOUT_MS: 3800,
+  SOURCE_COOLDOWN_MS: 5 * 60 * 1000,
+  TRENDING_REFRESH_MS: 15 * 60 * 1000,
+  PARTY_HEARTBEAT_MS: 8000,
+  TRENDING_WEEK_SOURCES: ["PHIMAPI", "NGUONC", "VSMOV", "XINK"],
+  SOURCE_PRIORITY: {
+    PHIMAPI: 1,
+    NGUONC: 2,
+    VSMOV: 3,
+    XINK: 4
+  },
+  SOURCES: [
+    {
+      name: "PHIMAPI",
+      enabled: true,
+      base: "https://phimapi.com",
+      imgBase: "https://phimimg.com",
+      listPath: "/danh-sach/phim-moi-cap-nhat?page={page}",
+      trendingWeekPaths: ["/v1/api/danh-sach/phim-moi-cap-nhat?page=1&sort_field=view&sort_type=desc&limit=18"],
+      trendingMonthPaths: ["/v1/api/danh-sach/phim-bo?page=1&sort_field=view&sort_type=desc&limit=18"],
+      searchUrls: ["/v1/api/tim-kiem?keyword={q}"],
+      detailPrefix: "/phim/"
+    },
+    {
+      name: "NGUONC",
+      enabled: true,
+      base: "https://phim.nguonc.com/api",
+      listPath: "/films/phim-moi-cap-nhat?page={page}",
+      trendingWeekPaths: ["/films/phim-moi-cap-nhat?page=1"],
+      trendingMonthPaths: ["/films/danh-sach/phim-bo?page=1"],
+      searchUrls: ["/films/search?keyword={q}"],
+      detailPrefix: "/film/"
+    },
+    {
+      name: "VSMOV",
+      enabled: true,
+      base: "https://vsmov.com/api",
+      listPath: "/danh-sach/phim-moi-cap-nhat?page={page}",
+      trendingWeekPaths: ["/danh-sach/phim-moi-cap-nhat?page=1"],
+      trendingMonthPaths: ["/danh-sach/phim-moi-cap-nhat?page=2"],
+      searchUrls: ["/tim-kiem?keyword={q}"],
+      detailPrefix: "/phim/"
+    },
+    {
+      name: "XINK",
+      enabled: true,
+      base: "https://api.xink.pro",
+      listPath: "/api/content/phim-moi-cap-nhat/page/{page}",
+      trendingWeekPaths: ["/api/content/phim-moi-cap-nhat/page/1"],
+      trendingMonthPaths: ["/api/content/phim-moi-cap-nhat/page/2"],
+      searchUrls: ["/api/content/tim-kiem?keyword={q}", "/api/content/key={q}"],
+      detailPrefix: "/api/content/phim/"
+    }
+  ],
+  LOCAL_JSON_URL: "./movies-data.json",
+  FALLBACK_IMG: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600",
+  FALLBACK_BANNER: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200"
+};
+const BANNER_TYPES = ["Home", "Tv Show", "Movie"];
+const MOVIE_TYPES = ["Phim Lẻ", "Phim Bộ / TV"];
+const QUICK_FILTERS = [
+  { id: "all", label: "Tất cả", query: "" },
+  { id: "action", label: "Hành Động", query: "hành động" },
+  { id: "romance", label: "Tình Cảm", query: "tình cảm" },
+  { id: "anime", label: "Hoạt Hình", query: "hoạt hình" },
+  { id: "korea", label: "Hàn Quốc", query: "hàn quốc" },
+  { id: "china", label: "Trung Quốc", query: "trung quốc" },
+  { id: "usuk", label: "Âu Mỹ", query: "mỹ" }
+];
+
+const DEFAULT_MILO_FAVICON_SVG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#242933"/>
+      <path d="M10 35 C12 18, 36 10, 54 18 C46 18, 36 22, 30 30 C24 38, 16 42, 10 35 Z" fill="#eab308"/>
+      <text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="18" fill="#facc15">MILO</text>
+    </svg>
+  `);
+
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+
+let profiles = ls.get("ms_profiles", null);
+if (!Array.isArray(profiles) || !profiles.length) {
+  profiles = [
+    { id: "milo", name: "Milo" },
+    { id: "ovaltine", name: "Ovaltine" }
+  ];
+  ls.set("ms_profiles", profiles);
+}
+let activeProfileId = ls.get("ms_active_profile", "milo");
+if (!profiles.some((p) => p.id === activeProfileId)) activeProfileId = profiles[0].id;
+
+function getActiveProfile() {
+  return profiles.find((p) => p.id === activeProfileId) || profiles[0];
+}
+function pKey(baseKey) {
+  return `${activeProfileId}_${baseKey}`;
+}
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const stripHtml = (s) => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+
+const pendingProgressMap = new Map();
+function stagePlaybackProgress(key, time, duration) {
+  if (!key || !Number.isFinite(time) || time < 0) return;
+  pendingProgressMap.set(key, { time, duration: Number.isFinite(duration) ? duration : 0 });
+}
+function flushPlaybackProgress(key = null) {
+  if (key) {
+    const item = pendingProgressMap.get(key);
+    if (item) {
+      ls.set(key, item.time);
+      if (item.duration > 0) ls.set(key + "_d", item.duration);
+      pendingProgressMap.delete(key);
+    }
+    return;
+  }
+  pendingProgressMap.forEach((item, k) => {
+    ls.set(k, item.time);
+    if (item.duration > 0) ls.set(k + "_d", item.duration);
+  });
+  pendingProgressMap.clear();
+}
+window.addEventListener("pagehide", () => flushPlaybackProgress());
+document.addEventListener("visibilitychange", () => { if (document.hidden) flushPlaybackProgress(); });
+
+const isHlsUrl = (u) => /\.m3u8(\?.*)?$/i.test(u) || /\/m3u8\//i.test(u);
+const isDirectVideoFile = (u) => /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(u);
+const isDirect = (u) => isHlsUrl(u) || isDirectVideoFile(u);
+const hash = (s) => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return `${activeProfileId}_pos_${h >>> 0}`; };
+const fmtTime = (sec) => {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+};
+const fmtClock = (ts) => {
+  if (!ts) return "";
+  const d = new Date(ts);
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+};
+
+function safeProtocolUrl(u) {
+  if (!u) return u;
+  if (location.protocol === "https:" && /^http:\/\//i.test(u)) return u.replace(/^http:\/\//i, "https://");
+  return u;
+}
+
+function getCardPosterUrl(rawUrl) {
+  const clean = safeProtocolUrl(rawUrl || CONFIG.FALLBACK_IMG);
+  if (!CONFIG.OPTIMIZE_POSTERS_WITH_PROXY || !clean || clean.startsWith("data:") || clean.startsWith("./") || clean.startsWith("/")) {
+    return clean;
+  }
+  if (clean.includes("images.weserv.nl")) return clean;
+  return `https://images.weserv.nl/?url=${encodeURIComponent(clean.replace(/^https?:\/\//i, ""))}&w=320&output=webp`;
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = CONFIG.REQUEST_TIMEOUT_MS) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+let wakeLockSentinel = null;
+async function requestScreenWakeLock() {
+  try {
+    if ("wakeLock" in navigator && !wakeLockSentinel) {
+      wakeLockSentinel = await navigator.wakeLock.request("screen");
+      wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
+    }
+  } catch {}
+}
+async function releaseScreenWakeLock() {
+  try {
+    if (wakeLockSentinel) { await wakeLockSentinel.release(); wakeLockSentinel = null; }
+  } catch {}
+}
+
+function updateMediaSessionMetadata(title, group, epIdx = 0, eps = []) {
+  try {
+    if (!("mediaSession" in navigator)) return;
+    const epLabel = eps.length ? (eps[epIdx]?.name || `Tập ${epIdx + 1}`) : "";
+    const artworkUrl = safeProtocolUrl(group?.img || CONFIG.FALLBACK_IMG);
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: epLabel ? `${title} — ${epLabel}` : (title || "MILOPHIM"),
+      artist: "MILOPHIM",
+      album: group?.type || "Phim",
+      artwork: artworkUrl ? [{ src: artworkUrl, sizes: "512x512", type: "image/jpeg" }] : []
+    });
+  } catch {}
+}
+
+function bindMediaSessionHandlers(v, opts = {}) {
+  try {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.setActionHandler("play", () => {
+      v.play().catch(() => {});
+      broadcastParty({ type: "play", time: v.currentTime });
+    });
+    navigator.mediaSession.setActionHandler("pause", () => {
+      v.pause();
+      broadcastParty({ type: "pause", time: v.currentTime });
+    });
+    navigator.mediaSession.setActionHandler("seekbackward", (details) => {
+      if (v._seekBy) v._seekBy(-(details?.seekOffset || 10));
+    });
+    navigator.mediaSession.setActionHandler("seekforward", (details) => {
+      if (v._seekBy) v._seekBy(details?.seekOffset || 10);
+    });
+    if (Array.isArray(opts.eps) && opts.eps.length > 1) {
+      navigator.mediaSession.setActionHandler("previoustrack", () => {
+        if ((opts.ep || 0) > 0) {
+          const prev = opts.ep - 1;
+          broadcastParty({ type: "episode", uid: opts.group.uid, ep: prev, variantIdx: activeVariantIndex, movie: serializeMovieForParty(opts.group, prev, activeVariantIndex) });
+          playGroup(opts.group, prev, activeVariantIndex);
+        }
+      });
+      navigator.mediaSession.setActionHandler("nexttrack", () => {
+        if ((opts.ep || 0) + 1 < opts.eps.length) {
+          const next = opts.ep + 1;
+          broadcastParty({ type: "episode", uid: opts.group.uid, ep: next, variantIdx: activeVariantIndex, movie: serializeMovieForParty(opts.group, next, activeVariantIndex) });
+          playGroup(opts.group, next, activeVariantIndex);
+        }
+      });
+    } else {
+      navigator.mediaSession.setActionHandler("previoustrack", null);
+      navigator.mediaSession.setActionHandler("nexttrack", null);
+    }
+  } catch {}
+}
+
+function buildSquaredAppleIconDataUrl(imgElement) {
+  try {
+    const size = 256;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    const iw = imgElement.naturalWidth || size;
+    const ih = imgElement.naturalHeight || size;
+    const side = Math.min(iw, ih);
+    const sx = Math.max(0, Math.floor((iw - side) / 2));
+    const sy = Math.max(0, Math.floor((ih - side) * 0.22));
+    ctx.drawImage(imgElement, sx, sy, side, side, 0, 0, size, size);
+    return canvas.toDataURL("image/jpeg", 0.86);
+  } catch {
+    return null;
+  }
+}
+
+function applyFaviconWithFallback(rawUrl) {
+  const favLink = $("faviconLink");
+  if (!favLink) return;
+  const trimmed = (rawUrl || "").trim();
+  if (!trimmed || trimmed.startsWith("data:")) {
+    favLink.type = "image/svg+xml";
+    favLink.href = trimmed || DEFAULT_MILO_FAVICON_SVG;
+    return;
+  }
+  const resolved = new URL(trimmed, location.href).href;
+  favLink.type = /\.svg(\?.*)?$/i.test(resolved) ? "image/svg+xml" : /\.png(\?.*)?$/i.test(resolved) ? "image/png" : "image/jpeg";
+  favLink.href = resolved;
+}
+
+function initPWA() {
+  try {
+    applyFaviconWithFallback(CONFIG.FAVICON_URL);
+    const appIconRaw = (CONFIG.APPLE_APP_ICON_URL || "./apple-icon.jpg").trim();
+    const resolvedIconUrl = new URL(appIconRaw, location.href).href;
+    const appleIcon = $("appleTouchIcon");
+    if (appleIcon) appleIcon.href = resolvedIconUrl;
+
+    const runManifest = () => {
+      const applyManifest = (iconHref, mimeType) => {
+        const manifest = {
+          name: "MILOPHIM",
+          short_name: "MILOPHIM",
+          start_url: location.href.split("#")[0],
+          display: "standalone",
+          background_color: "#242933",
+          theme_color: "#242933",
+          icons: [
+            { src: iconHref, sizes: "192x192", type: mimeType, purpose: "any maskable" },
+            { src: iconHref, sizes: "512x512", type: mimeType, purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = $("appManifestLink");
+        if (link) link.href = URL.createObjectURL(blob);
+      };
+      const mime = /\.png(\?.*)?$/i.test(resolvedIconUrl) ? "image/png" : "image/jpeg";
+      applyManifest(resolvedIconUrl, mime);
+
+      const sqProbe = new Image();
+      sqProbe.crossOrigin = "anonymous";
+      sqProbe.onload = () => {
+        const squaredDataUrl = buildSquaredAppleIconDataUrl(sqProbe);
+        if (squaredDataUrl) {
+          if (appleIcon) appleIcon.href = squaredDataUrl;
+          applyManifest(squaredDataUrl, "image/jpeg");
+        }
+      };
+      sqProbe.src = resolvedIconUrl;
+    };
+    if ("requestIdleCallback" in window) requestIdleCallback(runManifest, { timeout: 2500 });
+    else setTimeout(runManifest, 900);
+  } catch {}
+}
+
+const sourceCooldownMap = new Map();
+const apiLatencyMap = new Map();
+
+function isSourceCoolingDown(srcName) {
+  const until = sourceCooldownMap.get(srcName) || 0;
+  return Date.now() < until;
+}
+function markSourceFailed(srcName) {
+  if (!srcName) return;
+  sourceCooldownMap.set(srcName, Date.now() + CONFIG.SOURCE_COOLDOWN_MS);
+}
+function getHealthySources() {
+  const active = CONFIG.SOURCES.filter((s) => s && s.enabled !== false && s.base);
+  const healthy = active.filter((s) => !isSourceCoolingDown(s.name));
+  return healthy.length ? healthy : active;
+}
+
+function getSourceRankScore(srcName) {
+  const m = apiLatencyMap.get(srcName);
+  const prio = CONFIG.SOURCE_PRIORITY?.[srcName] ?? 99;
+  if (m && !m.ok) return 999999;
+  const latBonus = m && m.ok ? Math.min(300, Math.round(m.ms / 10)) : 0;
+  return prio * 1000 + latBonus;
+}
+
+function sortVariantsBySpeed(variants) {
+  if (!Array.isArray(variants) || variants.length <= 1) return variants;
+  return [...variants].sort((a, b) => getSourceRankScore(a.sourceName) - getSourceRankScore(b.sourceName));
+}
+
+function formatMsBadge(srcName) {
+  const m = apiLatencyMap.get(srcName);
+  if (!m) return `<span class="source-ms" data-ms-badge="${esc(srcName)}">--</span>`;
+  const cls = !m.ok ? "slow" : m.ms < 450 ? "fast" : m.ms < 1100 ? "mid" : "slow";
+  const txt = !m.ok ? "lỗi" : `${m.ms}ms`;
+  return `<span class="source-ms ${cls}" data-ms-badge="${esc(srcName)}">${txt}</span>`;
+}
+
+function updatePlayerNetBadge({ mbps = null, latencyMs = null } = {}) {
+  const badge = $("playerNetBadge");
+  const txt = $("playerNetText");
+  if (!badge || !txt) return;
+  badge.style.display = "inline-flex";
+  badge.classList.remove("warn", "bad");
+
+  const vr = activePlayerGroup ? getActiveVariant(activePlayerGroup) : null;
+  const apiMs = vr?.sourceName && apiLatencyMap.get(vr.sourceName)?.ok ? apiLatencyMap.get(vr.sourceName).ms : latencyMs;
+
+  if (typeof mbps === "number" && mbps > 0) {
+    const rounded = mbps >= 10 ? mbps.toFixed(1) : mbps.toFixed(2);
+    txt.textContent = `${rounded} Mbps${apiMs ? ` • ${apiMs}ms` : ""}`;
+    if (mbps < 2.5) badge.classList.add("bad");
+    else if (mbps < 6) badge.classList.add("warn");
+  } else {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const baseMbps = conn?.downlink ? `~${conn.downlink} Mbps` : "HLS";
+    txt.textContent = apiMs ? `${baseMbps} • ${apiMs}ms` : baseMbps;
+  }
+}
+
+const cachedHome = ls.get("ms_home_cache_v2", null);
+const cachedWeekSources = Array.isArray(cachedHome?.trendingWeekSources) ? cachedHome.trendingWeekSources.join(",") : "";
+const expectedWeekSources = Array.isArray(CONFIG.TRENDING_WEEK_SOURCES) ? CONFIG.TRENDING_WEEK_SOURCES.join(",") : "";
+const isWeekCacheValid = cachedWeekSources === expectedWeekSources;
+
+let state = {
+  view: "home",
+  banners: Array.isArray(cachedHome?.banners) ? cachedHome.banners : [],
+  movies: Array.isArray(cachedHome?.movies) ? cachedHome.movies : [],
+  trendingPeriod: "week",
+  trendingWeek: isWeekCacheValid && Array.isArray(cachedHome?.trendingWeek) ? cachedHome.trendingWeek : [],
+  trendingMonth: Array.isArray(cachedHome?.trendingMonth) ? cachedHome.trendingMonth : [],
+  trendingUpdatedAt: {
+    week: isWeekCacheValid ? (cachedHome?.trendingUpdatedAt?.week || 0) : 0,
+    month: cachedHome?.trendingUpdatedAt?.month || 0
+  },
+  trendingLoading: false,
+  initialLoading: !(cachedHome?.movies?.length),
+  searchResults: null,
+  searching: false,
+  tab: "Home",
+  genre: "all",
+  genreMovies: null,
+  genreLoading: false,
+  search: "",
+  page: 1,
+  hasMore: Boolean(cachedHome?.hasMore),
+  loadingMore: false,
+  expandedGrid: false
+};
+
+let favs = [];
+let nyFavs = [];
+let favItemsCache = {};
+let hist = [];
+let movieNotes = {};
+let searchHistory = [];
+let lastBackupTs = 0;
+
+function loadProfileData() {
+  if (activeProfileId === "milo" && ls.get(pKey("ms_hist"), null) === null && ls.get("ms_hist", null) !== null) {
+    ls.set(pKey("ms_fav"), ls.get("ms_fav", []));
+    ls.set(pKey("ms_ovaltine_fav"), ls.get("ms_ovaltine_fav", []));
+    ls.set(pKey("ms_fav_items"), ls.get("ms_fav_items", {}));
+    ls.set(pKey("ms_hist"), ls.get("ms_hist", []));
+    ls.set(pKey("ms_notes"), ls.get("ms_notes", {}));
+    ls.set(pKey("ms_search_hist"), ls.get("ms_search_hist", []));
+  }
+  favs = ls.get(pKey("ms_fav"), []);
+  nyFavs = ls.get(pKey("ms_ovaltine_fav"), []);
+  favItemsCache = ls.get(pKey("ms_fav_items"), {});
+  hist = ls.get(pKey("ms_hist"), []);
+  movieNotes = ls.get(pKey("ms_notes"), {});
+  searchHistory = ls.get(pKey("ms_search_hist"), []);
+  lastBackupTs = ls.get(pKey("ms_last_backup_at"), 0);
+}
+loadProfileData();
+
+let hls = null, curKey = null, searchTimer = null, detailReqSeq = 0, toastTimer = null;
+let autoHideTimer = null, sleepTimerId = null, paceResetTimer = null, partyHeartbeatTimer = null;
+let nextEpCountdownTimer = null, nextEpCountdownDismissed = false;
+let activePlayerGroup = null, activeVariantIndex = 0;
+let suppressPartySync = false;
+const detailCache = new Map();
+const searchCache = new Map();
+
+function saveHomeCacheSnapshot() {
+  try {
+    ls.set("ms_home_cache_v2", {
+      banners: state.banners.slice(0, 6),
+      movies: state.movies.slice(0, 60),
+      trendingWeek: state.trendingWeek.slice(0, 18),
+      trendingWeekSources: CONFIG.TRENDING_WEEK_SOURCES || [],
+      trendingMonth: state.trendingMonth.slice(0, 18),
+      trendingUpdatedAt: state.trendingUpdatedAt,
+      hasMore: state.hasMore,
+      savedAt: Date.now()
+    });
+  } catch {}
+}
+
+function switchProfile(nextId) {
+  if (!profiles.some((p) => p.id === nextId)) return;
+  flushPlaybackProgress();
+  activeProfileId = nextId;
+  ls.set("ms_active_profile", activeProfileId);
+  loadProfileData();
+  updateNavBadges();
+  renderProfileModalList();
+  renderCurrentView();
+  showSeekToast(`👤 Đã chuyển sang hồ sơ: ${getActiveProfile().name}`);
+}
+
+function renderProfileModalList() {
+  const listEl = $("profileList");
+  if (!listEl) return;
+  listEl.innerHTML = profiles.map((p) => {
+    const isCur = p.id === activeProfileId;
+    const pHist = ls.get(`${p.id}_ms_hist`, []);
+    const pFav = ls.get(`${p.id}_ms_fav`, []);
+    const initial = (p.name || "U").trim().charAt(0).toUpperCase();
+    return `
+      <div class="profile-row${isCur ? " active" : ""}">
+        <div class="profile-info" data-pick-profile="${esc(p.id)}">
+          <div class="profile-avatar">${esc(initial)}</div>
+          <div>
+            <div style="font-weight:800;font-size:14px">${esc(p.name)} ${isCur ? '<span style="color:#8ef0ba;font-size:11.5px">(Đang dùng)</span>' : ""}</div>
+            <div style="font-size:12px;color:var(--muted)">${pHist.length} phim đang xem • ${pFav.length} yêu thích</div>
+          </div>
+        </div>
+        ${profiles.length > 1 && !isCur ? `<button type="button" class="btn" data-del-profile="${esc(p.id)}" style="padding:5px 9px;font-size:12px">Xóa</button>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  listEl.querySelectorAll("[data-pick-profile]").forEach((row) => {
+    row.onclick = () => {
+      switchProfile(row.dataset.pickProfile);
+      $("profileModal").classList.remove("open");
+    };
+  });
+  listEl.querySelectorAll("[data-del-profile]").forEach((btn) => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const targetId = btn.dataset.delProfile;
+      if (!confirm("Xóa hồ sơ này và toàn bộ lịch sử xem của hồ sơ đó?")) return;
+      profiles = profiles.filter((p) => p.id !== targetId);
+      ls.set("ms_profiles", profiles);
+      renderProfileModalList();
+    };
+  });
+}
+
+$("openProfileBtn").onclick = () => { renderProfileModalList(); $("profileModal").classList.add("open"); };
+$("closeProfileBtn").onclick = () => $("profileModal").classList.remove("open");
+$("profileModal").onclick = (e) => { if (e.target.id === "profileModal") e.target.classList.remove("open"); };
+$("addProfileBtn").onclick = () => {
+  const inp = $("newProfileInput");
+  const name = (inp?.value || "").trim();
+  if (!name) return;
+  const id = "user_" + Date.now().toString(36);
+  profiles.push({ id, name });
+  ls.set("ms_profiles", profiles);
+  inp.value = "";
+  switchProfile(id);
+  $("profileModal").classList.remove("open");
+};
+
+const party = { peer: null, conns: [], roomCode: "", isHost: false, pendingSync: null };
+
+function spawnFloatingReaction(emoji) {
+  const stage = $("reactionStage");
+  if (!stage || !emoji) return;
+  const el = document.createElement("div");
+  el.className = "floating-emoji";
+  el.textContent = emoji;
+  el.style.right = `${Math.floor(8 + Math.random() * 54)}px`;
+  stage.appendChild(el);
+  setTimeout(() => el.remove(), 2400);
+}
+
+function hidePartyUnlockBtn() {
+  const btn = $("partyUnlockBtn");
+  if (btn) btn.classList.remove("show");
+  party.pendingSync = null;
+}
+
+function safePlayFromParty(v, targetTime = null) {
+  if (!v) return;
+  if (typeof targetTime === "number" && Number.isFinite(targetTime) && Math.abs(v.currentTime - targetTime) > 1.2) {
+    try { v.currentTime = targetTime; } catch {}
+  }
+  const p = v.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(() => {
+      party.pendingSync = { time: typeof targetTime === "number" ? targetTime : v.currentTime, syncedAt: Date.now() };
+      const btn = $("partyUnlockBtn");
+      if (btn) btn.classList.add("show");
+    });
+  } else {
+    hidePartyUnlockBtn();
+  }
+}
+
+$("partyUnlockBtn").onclick = () => {
+  const v = $("videoEl");
+  if (v && party.pendingSync) {
+    const elapsed = (Date.now() - party.pendingSync.syncedAt) / 1000;
+    const target = party.pendingSync.time + elapsed;
+    if (Number.isFinite(target) && target > 0) {
+      try { v.currentTime = target; } catch {}
+    }
+    v.muted = false;
+    v.play().catch(() => {});
+  }
+  hidePartyUnlockBtn();
+};
+
+document.querySelectorAll("#partyReactBar [data-emoji]").forEach((btn) => {
+  btn.onclick = () => {
+    const emoji = btn.dataset.emoji;
+    spawnFloatingReaction(emoji);
+    broadcastParty({ type: "reaction", emoji });
+    resetAutoHideControls();
+  };
+});
+
+function setPartyStatus(msg, ok = false) {
+  const el = $("partyStatus");
+  if (el) { el.textContent = msg; el.classList.toggle("ok", ok); }
+  const btn = $("openPartyBtn");
+  const dockParty = $("dockPartyBtn");
+  const badge = $("playerPartyBadge");
+  const reactBar = $("partyReactBar");
+  const connected = party.conns.length > 0;
+  if (btn) {
+    btn.classList.toggle("connected", connected);
+    btn.textContent = connected ? `👥 Sync (${party.conns.length})` : "👥 Xem chung";
+  }
+  if (dockParty) {
+    dockParty.classList.toggle("connected", connected);
+    dockParty.querySelector("span:last-child").textContent = connected ? `Sync (${party.conns.length})` : "Xem chung";
+  }
+  if (badge) badge.style.display = connected ? "inline" : "none";
+  if (reactBar) reactBar.classList.toggle("show", connected);
+}
+
+function serializeMovieForParty(group, ep = 0, variantIdx = 0) {
+  if (!group) return null;
+  const vr = (group.variants && group.variants[variantIdx]) || getActiveVariant(group) || group;
+  return {
+    groupKey: group.groupKey || group.uid, uid: group.uid, name: group.name,
+    originName: group.originName || "", img: vr?.img || group.img || CONFIG.FALLBACK_IMG,
+    type: group.type || "Phim Lẻ", bannerType: group.bannerType || "Movie",
+    desc: vr?.desc || group.desc || "", year: group.year || "", selectedIdx: variantIdx || 0,
+    variants: (Array.isArray(group.variants) && group.variants.length ? group.variants : [vr]).map((v) => ({
+      uid: v.uid || group.uid, id: v.id || "", slug: v.slug || "",
+      sourceName: v.sourceName || "LOCAL", imgBase: v.imgBase || "",
+      name: v.name || group.name, originName: v.originName || group.originName || "",
+      img: v.img || group.img || CONFIG.FALLBACK_IMG, video: v.video || "",
+      desc: v.desc || group.desc || "", year: v.year || group.year || "",
+      episodes: Array.isArray(v.episodes) ? v.episodes : []
+    })),
+    ep: ep || 0
+  };
+}
+
+function hydrateMovieFromParty(payloadMovie) {
+  if (!payloadMovie || !payloadMovie.uid) return null;
+  const sourceList = CONFIG.SOURCES || [];
+  const hydratedVariants = (payloadMovie.variants || []).map((v) => {
+    const matchedSrc = sourceList.find((s) => s.name === v.sourceName) || null;
+    return { ...v, source: matchedSrc };
+  });
+  const grp = {
+    groupKey: payloadMovie.groupKey || payloadMovie.uid, uid: payloadMovie.uid,
+    name: payloadMovie.name || "Phim xem chung", originName: payloadMovie.originName || "",
+    img: payloadMovie.img || CONFIG.FALLBACK_IMG, type: payloadMovie.type || "Phim Lẻ",
+    bannerType: payloadMovie.bannerType || "Movie", desc: payloadMovie.desc || "",
+    year: payloadMovie.year || "", variants: hydratedVariants, selectedIdx: payloadMovie.selectedIdx || 0
+  };
+  favItemsCache[grp.uid] = grp;
+  ls.set(pKey("ms_fav_items"), favItemsCache);
+  return grp;
+}
+
+function getCurrentSyncSnapshot() {
+  const v = $("videoEl");
+  const isPlaying = v ? !v.paused : false;
+  const currentTime = v && Number.isFinite(v.currentTime) ? v.currentTime : 0;
+  const curEp = Number($("eps")?.dataset?.currentEp || 0);
+  return {
+    movie: activePlayerGroup ? serializeMovieForParty(activePlayerGroup, curEp, activeVariantIndex) : null,
+    ep: curEp, variantIdx: activeVariantIndex, time: currentTime, isPlaying
+  };
+}
+
+function broadcastParty(payload, targetConn = null) {
+  if (suppressPartySync || !party.conns.length) return;
+  const targets = targetConn ? [targetConn] : party.conns;
+  targets.forEach((c) => { if (c && c.open) { try { c.send(payload); } catch {} } });
+}
+
+function startPartyHeartbeat() {
+  if (partyHeartbeatTimer) clearInterval(partyHeartbeatTimer);
+  partyHeartbeatTimer = setInterval(() => {
+    if (!party.conns.length || !activePlayerGroup) return;
+    const v = $("videoEl");
+    if (!v || v.paused || !Number.isFinite(v.currentTime)) return;
+    broadcastParty({
+      type: "heartbeat",
+      uid: activePlayerGroup.uid,
+      ep: Number($("eps")?.dataset?.currentEp || 0),
+      time: v.currentTime,
+      sentAt: Date.now()
+    });
+  }, CONFIG.PARTY_HEARTBEAT_MS);
+}
+
+function gentlyAdjustPlaybackRate(v, targetRate, durationMs = 4500) {
+  if (!v) return;
+  const baseRate = Number($("ctrlSpeed")?.value || 1);
+  v.playbackRate = targetRate;
+  clearTimeout(paceResetTimer);
+  paceResetTimer = setTimeout(() => {
+    if ($("videoEl") === v) v.playbackRate = baseRate;
+  }, durationMs);
+}
+
+async function handlePartyMessage(msg) {
+  if (!msg || !msg.type) return;
+  if (msg.type === "reaction") {
+    spawnFloatingReaction(msg.emoji);
+    return;
+  }
+  suppressPartySync = true;
+  try {
+    if (msg.type === "sync_state") {
+      if (msg.movie) {
+        const grp = hydrateMovieFromParty(msg.movie);
+        if (grp) {
+          await playGroup(grp, msg.ep || 0, msg.variantIdx || 0, {
+            startTime: typeof msg.time === "number" ? msg.time : 0,
+            autoPlay: Boolean(msg.isPlaying), fromParty: true
+          });
+        }
+      }
+      return;
+    }
+    if (msg.type === "episode") {
+      let grp = getAllKnownMovies().find((m) => m.uid === msg.uid);
+      if (msg.movie) grp = hydrateMovieFromParty(msg.movie) || grp;
+      if (grp) {
+        await playGroup(grp, msg.ep || 0, msg.variantIdx || 0, {
+          startTime: typeof msg.time === "number" ? msg.time : 0,
+          autoPlay: true, fromParty: true
+        });
+        showSeekToast(`👥 Đổi sang tập ${(msg.ep || 0) + 1}`);
+      }
+      return;
+    }
+    const v = $("videoEl");
+    if (msg.type === "heartbeat" && v && !v.paused && activePlayerGroup?.uid === msg.uid) {
+      const curEp = Number($("eps")?.dataset?.currentEp || 0);
+      if (curEp !== (msg.ep || 0) || typeof msg.time !== "number") return;
+      const rttSec = msg.sentAt ? Math.max(0, (Date.now() - msg.sentAt) / 1000) : 0;
+      const expectedTime = msg.time + rttSec;
+      const diff = expectedTime - v.currentTime;
+      if (Math.abs(diff) > 6) {
+        try { v.currentTime = expectedTime; } catch {}
+      } else if (diff > 1.8) {
+        gentlyAdjustPlaybackRate(v, 1.06, 4000);
+      } else if (diff < -1.8) {
+        gentlyAdjustPlaybackRate(v, 0.94, 4000);
+      }
+      return;
+    }
+    if (msg.type === "play" && v) {
+      safePlayFromParty(v, typeof msg.time === "number" ? msg.time : null);
+      showSeekToast("👥 Bạn cùng xem đã Phát");
+    } else if (msg.type === "pause" && v) {
+      if (typeof msg.time === "number" && Math.abs(v.currentTime - msg.time) > 1.2) v.currentTime = msg.time;
+      v.pause();
+      hidePartyUnlockBtn();
+      showSeekToast("👥 Bạn cùng xem đã Tạm dừng");
+    } else if (msg.type === "seek" && v && typeof msg.time === "number") {
+      if (v.readyState < 1) {
+        v.addEventListener("loadedmetadata", () => { try { v.currentTime = msg.time; } catch {} }, { once: true });
+      } else {
+        try { v.currentTime = msg.time; } catch {}
+      }
+      if (!v.paused) safePlayFromParty(v, msg.time);
+      showSeekToast(`👥 Tua tới ${fmtTime(msg.time)}`);
+    } else if (msg.type === "rate" && v && typeof msg.rate === "number") {
+      v.playbackRate = msg.rate;
+      if ($("ctrlSpeed")) $("ctrlSpeed").value = String(msg.rate);
+      showSeekToast(`👥 Tốc độ ${msg.rate}x`);
+    }
+  } finally {
+    setTimeout(() => { suppressPartySync = false; }, 260);
+  }
+}
+
+function attachPartyConn(conn) {
+  conn.on("open", () => {
+    if (!party.conns.includes(conn)) party.conns.push(conn);
+    setPartyStatus(`Đã kết nối phòng "${party.roomCode}" (${party.conns.length} thiết bị)`, true);
+    if (activePlayerGroup) broadcastParty({ type: "sync_state", ...getCurrentSyncSnapshot() }, conn);
+  });
+  conn.on("data", handlePartyMessage);
+  conn.on("close", () => {
+    party.conns = party.conns.filter((x) => x !== conn);
+    setPartyStatus(party.roomCode ? `Phòng "${party.roomCode}" đang chờ kết nối...` : "Đã ngắt kết nối phòng.", false);
+  });
+  conn.on("error", () => setPartyStatus("Lỗi đường truyền P2P, đang thử giữ kết nối...", false));
+}
+
+function createPeerInstance(customId = undefined) {
+  const opts = { config: { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] } };
+  return customId ? new Peer(customId, opts) : new Peer(opts);
+}
+
+function leavePartyRoom() {
+  party.conns.forEach((c) => { try { c.close(); } catch {} });
+  party.conns = [];
+  if (party.peer) { try { party.peer.destroy(); } catch {} party.peer = null; }
+  party.roomCode = ""; party.isHost = false;
+  $("copyRoomBtn").hidden = true; $("leaveRoomBtn").hidden = true;
+  hidePartyUnlockBtn();
+  setPartyStatus("Đã rời phòng xem chung.", false);
+}
+
+async function initHostRoom() {
+  setPartyStatus("Đang nạp mô-đun kết nối...", false);
+  try { await ensurePeerLib(); } catch { return alert("Không tải được thư viện PeerJS."); }
+  leavePartyRoom();
+  const code = "MILO-" + Math.floor(1000 + Math.random() * 9000);
+  party.roomCode = code; party.isHost = true;
+  setPartyStatus("Đang tạo phòng...", false);
+  party.peer = createPeerInstance(code);
+  party.peer.on("open", () => {
+    $("copyRoomBtn").hidden = false; $("leaveRoomBtn").hidden = false;
+    setPartyStatus(`Phòng đã mở! Mã phòng: ${code}`, true);
+  });
+  party.peer.on("connection", attachPartyConn);
+  party.peer.on("error", (err) => setPartyStatus("Lỗi tạo phòng: " + (err.type || err.message), false));
+}
+
+async function initJoinRoom(codeRaw) {
+  const code = String(codeRaw || "").trim().toUpperCase();
+  if (!code) return alert("Vui lòng nhập mã phòng.");
+  setPartyStatus("Đang nạp mô-đun kết nối...", false);
+  try { await ensurePeerLib(); } catch { return alert("Không tải được thư viện PeerJS."); }
+  leavePartyRoom();
+  party.roomCode = code; party.isHost = false;
+  setPartyStatus(`Đang kết nối tới ${code}...`, false);
+  party.peer = createPeerInstance();
+  party.peer.on("open", () => {
+    const conn = party.peer.connect(code, { reliable: true });
+    $("leaveRoomBtn").hidden = false;
+    attachPartyConn(conn);
+  });
+  party.peer.on("error", (err) => setPartyStatus("Không vào được phòng: " + (err.type || err.message), false));
+}
+
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden) {
+    releaseScreenWakeLock();
+    return;
+  }
+  if ($("player")?.classList.contains("open")) {
+    const v = $("videoEl");
+    if (v && !v.paused) requestScreenWakeLock();
+  }
+  if (party.roomCode && (!party.peer || party.peer.destroyed || !party.conns.length)) {
+    try {
+      await ensurePeerLib();
+      if (party.isHost) {
+        if (!party.peer || party.peer.destroyed) {
+          party.peer = createPeerInstance(party.roomCode);
+          party.peer.on("connection", attachPartyConn);
+        }
+      } else {
+        if (!party.peer || party.peer.destroyed) party.peer = createPeerInstance();
+        const reconnect = () => {
+          if (!party.conns.length && party.roomCode) {
+            const c = party.peer.connect(party.roomCode, { reliable: true });
+            attachPartyConn(c);
+          }
+        };
+        if (party.peer.open) reconnect();
+        else party.peer.once("open", reconnect);
+      }
+    } catch {}
+  }
+});
+
+function initBrandLogo() {
+  const logoEl = $("brandLogo");
+  if (!logoEl) return;
+  const u = (CONFIG.LOGO_URL || "").trim();
+  if (!u) { logoEl.style.display = "none"; return; }
+  logoEl.src = safeProtocolUrl(u);
+  logoEl.onerror = () => {
+    if (logoEl.src.endsWith(".webp")) logoEl.src = "./logo.jpg";
+    else logoEl.style.display = "none";
+  };
+}
+
+function updateBackupHint() {
+  const hint = $("backupMetaHint");
+  const ownerLbl = $("backupOwnerLabel");
+  const prof = getActiveProfile();
+  if (ownerLbl) ownerLbl.textContent = `Sao lưu & Khôi phục dữ liệu (Hồ sơ: ${prof.name})`;
+  if (!hint) return;
+  if (!lastBackupTs) {
+    hint.textContent = "Nên xuất JSON định kỳ để giữ dữ liệu an toàn khi đổi máy hoặc xóa cache";
+    return;
+  }
+  const d = new Date(lastBackupTs);
+  hint.textContent = `Đã sao lưu lúc ${fmtClock(lastBackupTs)} (${d.toLocaleDateString("vi-VN")})`;
+}
+
+function updateNavBadges() {
+  const prof = getActiveProfile();
+  const profBtn = $("openProfileBtn");
+  if (profBtn) profBtn.textContent = `👤 ${prof.name}`;
+
+  const favTitle = $("favoritesPageTitle");
+  if (favTitle) favTitle.textContent = `Danh sách của ${prof.name}`;
+
+  const favBtn = $("openFavoritesPageBtn");
+  if (favBtn) {
+    favBtn.textContent = favs.length ? `Danh sách của ${prof.name} (${favs.length})` : `Danh sách của ${prof.name}`;
+    favBtn.classList.toggle("active", state.view === "favorites");
+  }
+  const nyBtn = $("openOvaltinePageBtn");
+  if (nyBtn) {
+    nyBtn.textContent = nyFavs.length ? `Phim của ovaltine (${nyFavs.length})` : "Phim của ovaltine";
+    nyBtn.classList.toggle("active", state.view === "ovaltine");
+  }
+  const dockHome = $("dockHomeBtn"), dockFav = $("dockFavBtn"), dockNy = $("dockNyBtn");
+  if (dockHome) dockHome.classList.toggle("active", state.view === "home");
+  if (dockFav) {
+    dockFav.classList.toggle("active", state.view === "favorites");
+    dockFav.querySelector("span:last-child").textContent = favs.length ? `Danh sách (${favs.length})` : "Danh sách";
+  }
+  if (dockNy) {
+    dockNy.classList.toggle("active", state.view === "ovaltine");
+    dockNy.querySelector("span:last-child").textContent = nyFavs.length ? `Ovaltine (${nyFavs.length})` : "Ovaltine";
+  }
+  updateBackupHint();
+}
+
+function joinUrl(base, path) {
+  const b = String(base || "").replace(/\/+$/, "");
+  const p = String(path || "");
+  if (!p) return b;
+  return p.startsWith("/") ? b + p : `${b}/${p}`;
+}
+function buildRequestUrl(targetUrl) {
+  const workerBase = (CONFIG.WORKER_PROXY_URL || "").trim();
+  if (!workerBase) return targetUrl;
+  return `${workerBase.replace(/\/+$/, "")}/?url=${encodeURIComponent(targetUrl)}`;
+}
+function resolveImgUrl(raw, imgBase, fallback) {
+  if (typeof raw !== "string") return fallback;
+  const u = raw.trim();
+  if (!u) return fallback;
+  if (/^https?:\/\//i.test(u)) return safeProtocolUrl(u);
+  if (u.startsWith("//")) return "https:" + u;
+  if (imgBase) return safeProtocolUrl(joinUrl(imgBase, u));
+  return fallback;
+}
+function pickValidUrl(list, imgBase, fallback) {
+  for (const u of list) {
+    const resolved = resolveImgUrl(u, imgBase, "");
+    if (resolved) return resolved;
+  }
+  return fallback;
+}
+
+function buildTitleKeys(name, originName) {
+  const extractSeason = (s) => {
+    const m = String(s || "").match(/(?:phần|phan|season|mùa|mua|part|s)\s*0*(\d+)/i);
+    return m ? `s${Number(m[1])}` : "";
+  };
+  const cleanTitle = (s) =>
+    String(s || "")
+      .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
+      .replace(/\b(live\s*action|season|phan|phần|mua|mùa|part|tap|tập|full|vietsub|thuyet minh|thuyết minh|long tieng|lồng tiếng)\b\s*\d*/gi, " ")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+  const season = extractSeason(originName) || extractSeason(name);
+  const kVi = cleanTitle(name);
+  const kEn = cleanTitle(originName);
+  const keys = [];
+  if (kEn) keys.push(season ? `${kEn}-${season}` : kEn);
+  if (kVi && kVi !== kEn) keys.push(season ? `${kVi}-${season}` : kVi);
+  return keys;
+}
+
+function normalizeTitleKey(name, originName) {
+  const keys = buildTitleKeys(name, originName);
+  return keys[0] || "";
+}
+
+function mapVariantItem(it, src, idx, isBanner = false, dynamicImgBase = "") {
+  const rawType = String(it?.tmdb?.type || it?.type || "").toLowerCase();
+  const totalEp = Number(it?.total_episodes || 0);
+  const curEpStr = String(it?.current_episode || "").toLowerCase();
+  const isTv =
+    rawType === "tv" ||
+    rawType === "series" ||
+    rawType === "hoathinh" ||
+    rawType === "tvshows" ||
+    totalEp > 1 ||
+    /tập\s*\d+/i.test(curEpStr);
+  const slug = it?.slug || "";
+  const rawId = it?._id ?? it?.id ?? slug ?? idx;
+  const srcName = src?.name || "LOCAL";
+  const imgDomain = dynamicImgBase || src?.imgBase || "";
+  return {
+    uid: `${srcName}_${rawId}`,
+    id: rawId, slug, source: src || null, sourceName: srcName, imgBase: imgDomain,
+    name: it?.name || it?.origin_name || "Không tên",
+    originName: it?.origin_name || it?.original_name || "",
+    img: pickValidUrl([it?.poster_url, it?.thumb_url, it?.img, it?.image], imgDomain, isBanner ? CONFIG.FALLBACK_BANNER : CONFIG.FALLBACK_IMG),
+    video: typeof it?.video === "string" ? safeProtocolUrl(it.video.trim()) : "",
+    type: isTv ? "Phim Bộ / TV" : "Phim Lẻ",
+    bannerType: isTv ? "Tv Show" : "Movie",
+    desc: stripHtml(it?.content || it?.description || it?.desc || ""),
+    year: it?.year || "",
+    episodes: Array.isArray(it?.episodes) ? it.episodes : []
+  };
+}
+
+function mergeIntoGroups(existingGroups, incomingItems) {
+  const groups = [];
+  const keyToGroup = new Map();
+
+  const registerGroup = (g) => {
+    groups.push(g);
+    const allNames = [
+      [g.name, g.originName],
+      ...(g.variants || []).map((v) => [v.name, v.originName])
+    ];
+    allNames.forEach(([n, o]) => {
+      buildTitleKeys(n, o).forEach((k) => { if (k) keyToGroup.set(k, g); });
+    });
+  };
+
+  existingGroups.forEach(registerGroup);
+
+  incomingItems.forEach((v) => {
+    const keys = buildTitleKeys(v.name, v.originName);
+    let grp = null;
+    for (const k of keys) {
+      if (keyToGroup.has(k)) { grp = keyToGroup.get(k); break; }
+    }
+
+    if (!grp) {
+      grp = {
+        groupKey: keys[0] || v.uid,
+        uid: v.uid,
+        name: v.name,
+        originName: v.originName,
+        img: v.img,
+        type: v.type,
+        bannerType: v.bannerType,
+        desc: v.desc,
+        year: v.year,
+        variants: [v],
+        selectedIdx: 0
+      };
+      registerGroup(grp);
+    } else {
+      if (!grp.variants.some((x) => x.sourceName === v.sourceName)) {
+        grp.variants.push(v);
+      }
+      grp.variants = sortVariantsBySpeed(grp.variants);
+      grp.selectedIdx = 0;
+      keys.forEach((k) => { if (k) keyToGroup.set(k, grp); });
+      if ((!grp.img || grp.img === CONFIG.FALLBACK_IMG || grp.img === CONFIG.FALLBACK_BANNER) && v.img) grp.img = v.img;
+      if (!grp.desc && v.desc) grp.desc = v.desc;
+      if (!grp.year && v.year) grp.year = v.year;
+    }
+  });
+
+  return groups;
+}
+
+function getActiveVariant(group) {
+  if (!group) return null;
+  const list = Array.isArray(group.variants) ? group.variants : [];
+  if (!list.length) return group;
+  return list[group.selectedIdx] || list[0];
+}
+function extractItemsArray(data) {
+  if (Array.isArray(data)) return data;
+  if (Array.isArray(data?.items)) return data.items;
+  if (Array.isArray(data?.data?.items)) return data.data.items;
+  if (Array.isArray(data?.movies)) return data.movies;
+  if (Array.isArray(data?.data?.movies)) return data.data.movies;
+  return [];
+}
+function extractImgDomain(data, src) {
+  return data?.pathImage || data?.data?.APP_DOMAIN_CDN_IMAGE || data?.APP_DOMAIN_CDN_IMAGE || src?.imgBase || "";
+}
+function detectAudioTrack(labelText) {
+  const t = String(labelText || "").toLowerCase();
+  if (t.includes("lồng tiếng") || t.includes("long tieng") || t.includes("dub")) return "Lồng tiếng";
+  if (t.includes("thuyết minh") || t.includes("thuyet minh")) return "Thuyết minh";
+  return "Vietsub";
+}
+function parseEpisodes(rawEpisodes) {
+  if (!Array.isArray(rawEpisodes)) return [];
+  const out = [];
+  rawEpisodes.forEach((srv, sIdx) => {
+    const serverName = srv?.server_name || srv?.name || (rawEpisodes.length > 1 ? `Server ${sIdx + 1}` : "");
+    const audio = detectAudioTrack(serverName);
+    const list = Array.isArray(srv?.server_data)
+      ? srv.server_data
+      : Array.isArray(srv?.items)
+        ? srv.items
+        : Array.isArray(srv?.data)
+          ? srv.data
+          : Array.isArray(srv?.episodes)
+            ? srv.episodes
+            : [];
+    list.forEach((ep, eIdx) => {
+      const m3u8Url = safeProtocolUrl((ep?.link_m3u8 || ep?.m3u8 || "").trim());
+      const embedUrl = safeProtocolUrl((ep?.link_embed || ep?.embed || "").trim());
+      const fallbackUrl = safeProtocolUrl((ep?.video || ep?.url || "").trim());
+      const primaryUrl = m3u8Url || fallbackUrl || embedUrl;
+      if (!primaryUrl) return;
+      const epLabel = ep?.name || ep?.title || `Tập ${eIdx + 1}`;
+      out.push({
+        name: serverName ? `${epLabel} (${serverName})` : epLabel,
+        shortName: epLabel,
+        audio: detectAudioTrack(`${serverName} ${epLabel}`) || audio,
+        video: primaryUrl, m3u8: m3u8Url, embed: embedUrl
+      });
+    });
+  });
+  return out;
+}
+
+async function measureVariantApi(variant) {
+  if (!variant?.slug || !variant?.source) return null;
+  const prefix = variant.source.detailPrefix || "/phim/";
+  const cleanPrefix = prefix.startsWith("/") ? prefix : "/" + prefix;
+  const finalPrefix = cleanPrefix.endsWith("/") ? cleanPrefix : cleanPrefix + "/";
+  const rawUrl = joinUrl(variant.source.base, `${finalPrefix}${encodeURIComponent(variant.slug)}`);
+  const url = buildRequestUrl(rawUrl);
+  const t0 = performance.now();
+  try {
+    const json = await fetchJsonWithTimeout(url, CONFIG.REQUEST_TIMEOUT_MS);
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    apiLatencyMap.set(variant.sourceName, { ms, ok: true });
+    return { json, ms };
+  } catch (err) {
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    apiLatencyMap.set(variant.sourceName, { ms, ok: false });
+    markSourceFailed(variant.sourceName);
+    throw err;
+  }
+}
+
+async function fetchDetail(variant) {
+  if (variant.episodes.length) return variant.episodes;
+  if (!variant.slug || !variant.source) return [];
+  const cacheKey = `${variant.sourceName}:${variant.slug}`;
+  if (detailCache.has(cacheKey)) {
+    const cached = detailCache.get(cacheKey);
+    variant.episodes = cached;
+    return cached;
+  }
+  const res = await measureVariantApi(variant);
+  const json = res.json;
+  const imgDomain = extractImgDomain(json, variant.source) || variant.imgBase;
+  const movieObj = json?.movie || json?.data?.movie || json?.data;
+  if (movieObj && typeof movieObj === "object") {
+    const cleanDesc = stripHtml(movieObj.content || movieObj.description || "");
+    if (!variant.desc && cleanDesc) variant.desc = cleanDesc;
+    variant.year = variant.year || movieObj.year || "";
+    if (!variant.img || variant.img === CONFIG.FALLBACK_IMG) {
+      variant.img = pickValidUrl([movieObj.poster_url, movieObj.thumb_url], imgDomain, CONFIG.FALLBACK_IMG);
+    }
+  }
+  const eps = parseEpisodes(json?.episodes ?? json?.data?.episodes ?? movieObj?.episodes ?? []);
+  variant.episodes = eps;
+  detailCache.set(cacheKey, eps);
+  return eps;
+}
+
+async function fetchSourcePage(src, page = 1) {
+  const rawPath = src.listPath || "";
+  const rawUrl = rawPath.includes("{page}")
+    ? joinUrl(src.base, rawPath.replace("{page}", String(page)))
+    : `${joinUrl(src.base, rawPath)}${rawPath.includes("?") ? "&" : "?"}page=${page}`;
+  const url = buildRequestUrl(rawUrl);
+  const t0 = performance.now();
+  try {
+    const data = await fetchJsonWithTimeout(url);
+    apiLatencyMap.set(src.name, { ms: Math.max(1, Math.round(performance.now() - t0)), ok: true });
+    const imgDomain = extractImgDomain(data, src);
+    const rawItems = extractItemsArray(data);
+    const movies = rawItems.map((it, i) => mapVariantItem(it, src, `p${page}_${i}`, false, imgDomain));
+    const banners = page === 1
+      ? rawItems.slice(0, 3).map((it, i) => {
+          const b = mapVariantItem(it, src, "b" + i, true, imgDomain);
+          b.img = pickValidUrl([it?.thumb_url, it?.poster_url], imgDomain, CONFIG.FALLBACK_BANNER);
+          b.bannerType = i === 0 ? "Home" : b.bannerType;
+          return b;
+        })
+      : [];
+    const pag = data?.pagination || data?.paginate || data?.data?.params?.pagination;
+    const curPage = Number(pag?.currentPage ?? pag?.current_page ?? page);
+    const totalPages = Number(pag?.totalPages ?? pag?.total_pages ?? 1);
+    const hasMore = pag ? curPage < totalPages : rawItems.length >= 10;
+    return { banners, movies, hasMore };
+  } catch (err) {
+    apiLatencyMap.set(src.name, { ms: Math.max(1, Math.round(performance.now() - t0)), ok: false });
+    markSourceFailed(src.name);
+    throw err;
+  }
+}
+
+async function loadMultiSourcesPage(page = 1, onPartial = null) {
+  const active = getHealthySources();
+  if (!active.length) return { banners: [], movies: [], hasMore: false };
+  const rawBanners = [], rawMovies = [];
+  let hasMore = false;
+  await Promise.allSettled(
+    active.map((src) =>
+      fetchSourcePage(src, page).then((val) => {
+        rawBanners.push(...val.banners);
+        rawMovies.push(...val.movies);
+        if (val.hasMore) hasMore = true;
+        if (onPartial) {
+          const b = mergeIntoGroups([], rawBanners);
+          if (page === 1 && b.length) b[0].bannerType = "Home";
+          onPartial({ banners: b, movies: rawMovies, hasMore });
+        }
+      })
+    )
+  );
+  const banners = mergeIntoGroups([], rawBanners);
+  if (page === 1 && banners.length) banners[0].bannerType = "Home";
+  return { banners, movies: rawMovies, hasMore };
+}
+
+async function fetchTrendingForPeriod(period = "week") {
+  let active = getHealthySources();
+  if (period === "week" && Array.isArray(CONFIG.TRENDING_WEEK_SOURCES) && CONFIG.TRENDING_WEEK_SOURCES.length) {
+    const allowed = new Set(CONFIG.TRENDING_WEEK_SOURCES);
+    const filtered = active.filter((s) => allowed.has(s.name));
+    if (filtered.length) active = filtered;
+  }
+  if (!active.length) return [];
+  const tasks = [];
+  active.forEach((src) => {
+    const paths = period === "month" ? src.trendingMonthPaths : src.trendingWeekPaths;
+    if (!Array.isArray(paths)) return;
+    paths.forEach((p, pIdx) => {
+      tasks.push(
+        fetchJsonWithTimeout(buildRequestUrl(joinUrl(src.base, p)))
+          .then((data) => {
+            const imgDomain = extractImgDomain(data, src);
+            return extractItemsArray(data).map((it, i) => mapVariantItem(it, src, `tr_${period}_${pIdx}_${i}`, false, imgDomain));
+          })
+          .catch(() => {
+            markSourceFailed(src.name);
+            return [];
+          })
+      );
+    });
+  });
+  const flat = (await Promise.all(tasks)).flat();
+  return mergeIntoGroups([], flat).slice(0, 24);
+}
+
+async function refreshTrendingData(period = state.trendingPeriod, { force = false, silent = false } = {}) {
+  const now = Date.now();
+  const lastUpdated = state.trendingUpdatedAt[period] || 0;
+  const currentList = period === "month" ? state.trendingMonth : state.trendingWeek;
+  if (!force && currentList.length > 0 && (now - lastUpdated) < CONFIG.TRENDING_REFRESH_MS) return;
+  if (!silent && !currentList.length) {
+    state.trendingLoading = true;
+    if (state.view === "home") renderCurrentView();
+  }
+  const list = await fetchTrendingForPeriod(period);
+  state.trendingLoading = false;
+  if (list.length) {
+    if (period === "month") state.trendingMonth = list;
+    else state.trendingWeek = list;
+    state.trendingUpdatedAt[period] = Date.now();
+    saveHomeCacheSnapshot();
+  }
+  if (state.view === "home" && !$("player").classList.contains("open")) renderCurrentView();
+}
+
+function startAutoTrendingUpdater() {
+  setInterval(() => {
+    if (!document.hidden) refreshTrendingData(state.trendingPeriod, { force: true, silent: true });
+  }, CONFIG.TRENDING_REFRESH_MS);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshTrendingData(state.trendingPeriod, { force: false, silent: true });
+  });
+}
+
+async function searchSingleSource(src, q) {
+  const templates = Array.isArray(src.searchUrls) ? src.searchUrls : [];
+  for (const tpl of templates) {
+    try {
+      const data = await fetchJsonWithTimeout(buildRequestUrl(joinUrl(src.base, tpl.replace("{q}", encodeURIComponent(q)))));
+      const imgDomain = extractImgDomain(data, src);
+      const arr = extractItemsArray(data);
+      if (arr.length) return arr.map((it, i) => mapVariantItem(it, src, `s_${i}`, false, imgDomain));
+    } catch {
+      markSourceFailed(src.name);
+    }
+  }
+  return [];
+}
+
+async function searchAllSources(keyword) {
+  const q = keyword.trim().toLowerCase();
+  if (!q) return null;
+  if (searchCache.has(q)) return searchCache.get(q);
+  const active = getHealthySources();
+  if (!active.length) return null;
+  const settled = await Promise.allSettled(active.map((src) => searchSingleSource(src, q)));
+  const raw = [];
+  settled.forEach((res) => { if (res.status === "fulfilled") raw.push(...res.value); });
+  const merged = mergeIntoGroups([], raw);
+  searchCache.set(q, merged);
+  return merged;
+}
+
+function saveSearchKeyword(kw) {
+  const clean = kw.trim();
+  if (!clean) return;
+  searchHistory = [clean, ...searchHistory.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+  ls.set(pKey("ms_search_hist"), searchHistory);
+}
+
+function renderSearchHistoryPop() {
+  const pop = $("searchHistoryPop");
+  const input = $("searchInput");
+  if (!pop || !input) return;
+  if (!searchHistory.length || document.activeElement !== input) {
+    pop.classList.remove("open");
+    return;
+  }
+  const rect = input.getBoundingClientRect();
+  pop.style.top = `${Math.round(rect.bottom + 6)}px`;
+  pop.style.left = `${Math.max(12, Math.round(rect.left))}px`;
+  pop.style.width = `${Math.max(220, Math.round(rect.width))}px`;
+  pop.innerHTML = `
+    <div class="search-hist-head">
+      <span>Tìm kiếm gần đây</span>
+      <button type="button" class="search-hist-del" id="clearAllSearchHist">Xóa</button>
+    </div>
+    ${searchHistory.map((item, idx) => `
+      <div class="search-hist-item" data-kw="${esc(item)}">
+        <span>${esc(item)}</span>
+        <button type="button" class="search-hist-del" data-del="${idx}" title="Xóa">✕</button>
+      </div>
+    `).join("")}
+  `;
+  pop.classList.add("open");
+
+  pop.querySelector("#clearAllSearchHist").onmousedown = (e) => {
+    e.preventDefault();
+    searchHistory = []; ls.set(pKey("ms_search_hist"), searchHistory); renderSearchHistoryPop();
+  };
+  pop.querySelectorAll("[data-kw]").forEach((row) => {
+    row.onmousedown = (e) => {
+      if (e.target.closest("[data-del]")) return;
+      e.preventDefault();
+      input.value = row.dataset.kw; input.dispatchEvent(new Event("input")); pop.classList.remove("open");
+    };
+  });
+  pop.querySelectorAll("[data-del]").forEach((btn) => {
+    btn.onmousedown = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      searchHistory.splice(Number(btn.dataset.del), 1);
+      ls.set(pKey("ms_search_hist"), searchHistory); renderSearchHistoryPop();
+    };
+  });
+}
+
+async function loadFallbackJson() {
+  try {
+    const j = await fetchJsonWithTimeout(CONFIG.LOCAL_JSON_URL, 3500);
+    const bRaw = (Array.isArray(j.banners) ? j.banners : []).map((it, i) => ({ ...mapVariantItem(it, null, "b" + i, true), bannerType: it?.type || "Home" }));
+    const mRaw = (Array.isArray(j.movies) ? j.movies : []).map((it, i) => ({ ...mapVariantItem(it, null, "m" + i, false), type: it?.type || "Phim Lẻ" }));
+    return { banners: mergeIntoGroups([], bRaw), movies: mergeIntoGroups([], mRaw), hasMore: false };
+  } catch {
+    return { banners: [], movies: [], hasMore: false };
+  }
+}
+
+function hideNextEpCountdown() {
+  const box = $("nextEpCountdown");
+  if (box) box.classList.remove("show");
+}
+
+function showSeekToast(text) {
+  const t = $("seekToast");
+  if (!t) return;
+  t.textContent = text; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 700);
+}
+
+function resetAutoHideControls() {
+  const playerEl = $("player");
+  if (!playerEl || !playerEl.classList.contains("open")) return;
+  playerEl.classList.remove("ui-hidden");
+  clearTimeout(autoHideTimer);
+  autoHideTimer = setTimeout(() => {
+    const v = $("videoEl");
+    if (playerEl.classList.contains("open") && v && !v.paused) playerEl.classList.add("ui-hidden");
+  }, 3000);
+}
+
+function clearSleepTimer() {
+  if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+  const sel = $("ctrlSleep");
+  if (sel) sel.value = "0";
+}
+
+function fitStageToViewport(stage, video, angle) {
+  const body = $("playerBody");
+  if (!body || !stage) return;
+  const availW = Math.max(240, body.clientWidth - 24);
+  const availH = Math.max(220, body.clientHeight - 16);
+  const normAngle = ((angle % 360) + 360) % 360;
+  const isSideways = normAngle === 90 || normAngle === 270;
+  const natW = video && video.videoWidth ? video.videoWidth : 16;
+  const natH = video && video.videoHeight ? video.videoHeight : 9;
+  const ratio = natW / natH;
+
+  if (!isSideways) {
+    let w = Math.min(availW, 1280), h = w / ratio;
+    if (h > availH) { h = availH; w = h * ratio; }
+    stage.style.width = `${Math.round(w)}px`; stage.style.height = `${Math.round(h)}px`;
+    stage.style.transform = `translate3d(0,0,0) rotate(${angle}deg)`;
+    return;
+  }
+  let boxW = availH, boxH = boxW / ratio;
+  if (boxH > availW) { boxH = availW; boxW = boxH * ratio; }
+  stage.style.width = `${Math.round(boxW)}px`; stage.style.height = `${Math.round(boxH)}px`;
+  stage.style.transform = `translate3d(0,0,0) rotate(${angle}deg)`;
+}
+
+function tryAutoFallbackSource(group, currentEp) {
+  if (!group || !Array.isArray(group.variants) || group.variants.length <= 1) return false;
+  const nextIdx = (activeVariantIndex + 1) % group.variants.length;
+  if (nextIdx === (group._autoTriedStart ?? activeVariantIndex)) return false;
+  if (typeof group._autoTriedStart !== "number") group._autoTriedStart = activeVariantIndex;
+  showSeekToast(`Nguồn chậm/lỗi, chuyển sang ${group.variants[nextIdx].sourceName}...`);
+  playGroup(group, currentEp, nextIdx);
+  return true;
+}
+
+function setupBottomControls(v, opts = {}) {
+  const bar = $("customControls");
+  v.controls = false; bar.style.display = "flex";
+
+  const prevEpBtn = $("ctrlPrevEpBtn"), back10Btn = $("ctrlBack10Btn"), playBtn = $("ctrlPlayBtn");
+  const fwd10Btn = $("ctrlFwd10Btn"), skipIntroBtn = $("ctrlSkipIntroBtn"), nextEpBtn = $("ctrlNextEpBtn"), seek = $("ctrlSeek");
+  const timeEl = $("ctrlTime"), speedSel = $("ctrlSpeed"), sleepSel = $("ctrlSleep");
+  const muteBtn = $("ctrlMuteBtn"), vol = $("ctrlVol"), fsBtn = $("ctrlFsBtn");
+
+  const hasEps = Array.isArray(opts.eps) && opts.eps.length > 1;
+  prevEpBtn.hidden = !hasEps; nextEpBtn.hidden = !hasEps;
+  if (hasEps) {
+    prevEpBtn.disabled = (opts.ep || 0) <= 0;
+    nextEpBtn.disabled = (opts.ep || 0) >= opts.eps.length - 1;
+    prevEpBtn.onclick = () => {
+      if ((opts.ep || 0) > 0) {
+        const nextEp = opts.ep - 1;
+        broadcastParty({ type: "episode", uid: opts.group.uid, ep: nextEp, variantIdx: activeVariantIndex, movie: serializeMovieForParty(opts.group, nextEp, activeVariantIndex) });
+        playGroup(opts.group, nextEp, activeVariantIndex);
+      }
+    };
+    nextEpBtn.onclick = () => {
+      if ((opts.ep || 0) + 1 < opts.eps.length) {
+        const nextEp = opts.ep + 1;
+        broadcastParty({ type: "episode", uid: opts.group.uid, ep: nextEp, variantIdx: activeVariantIndex, movie: serializeMovieForParty(opts.group, nextEp, activeVariantIndex) });
+        playGroup(opts.group, nextEp, activeVariantIndex);
+      }
+    };
+  }
+
+  let seeking = false, rafId = null;
+  playBtn.textContent = opts.autoPlay === false ? "▶" : "❚❚";
+  vol.value = v.muted ? 0 : v.volume;
+  muteBtn.textContent = v.muted || v.volume === 0 ? "🔇" : "🔊";
+
+  speedSel.value = String(v.playbackRate || 1);
+  speedSel.onchange = () => {
+    const rate = Number(speedSel.value || 1);
+    v.playbackRate = rate; broadcastParty({ type: "rate", rate });
+    showSeekToast(`Tốc độ ${v.playbackRate}x`); resetAutoHideControls();
+  };
+
+  sleepSel.onchange = () => {
+    if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+    const mins = Number(sleepSel.value || 0);
+    if (mins > 0) {
+      sleepTimerId = setTimeout(() => { v.pause(); showSeekToast("Đã hẹn giờ tắt video"); sleepSel.value = "0"; }, mins * 60 * 1000);
+      showSeekToast(`Hẹn giờ tắt sau ${mins} phút`);
+    } else showSeekToast("Đã hủy hẹn giờ tắt");
+    resetAutoHideControls();
+  };
+
+  const seekBy = (delta) => {
+    if (!Number.isFinite(v.duration)) return;
+    v.currentTime = Math.max(0, Math.min(v.duration, v.currentTime + delta));
+    showSeekToast(delta > 0 ? `+${delta}s` : `${delta}s`);
+    broadcastParty({ type: "seek", time: v.currentTime }); resetAutoHideControls();
+  };
+  back10Btn.onclick = () => seekBy(-10);
+  fwd10Btn.onclick = () => seekBy(10);
+  skipIntroBtn.onclick = () => seekBy(85);
+
+  playBtn.onclick = () => {
+    if (v.paused) {
+      hidePartyUnlockBtn();
+      v.play().catch(() => {});
+      broadcastParty({ type: "play", time: v.currentTime });
+    } else {
+      v.pause();
+      broadcastParty({ type: "pause", time: v.currentTime });
+    }
+    resetAutoHideControls();
+  };
+  v.onplay = () => {
+    playBtn.textContent = "❚❚";
+    hidePartyUnlockBtn();
+    resetAutoHideControls();
+    requestScreenWakeLock();
+    startPartyHeartbeat();
+  };
+  v.onpause = () => {
+    playBtn.textContent = "▶";
+    $("player").classList.remove("ui-hidden");
+    flushPlaybackProgress(curKey);
+    releaseScreenWakeLock();
+  };
+
+  const syncTime = () => {
+    rafId = null;
+    if (!seeking && Number.isFinite(v.duration) && v.duration > 0) { seek.max = v.duration; seek.value = v.currentTime; }
+    timeEl.textContent = `${fmtTime(v.currentTime)} / ${fmtTime(v.duration)}`;
+  };
+  const scheduleSync = () => { if (!rafId) rafId = requestAnimationFrame(syncTime); };
+  v.addEventListener("loadedmetadata", syncTime);
+  v.addEventListener("timeupdate", scheduleSync);
+
+  seek.oninput = () => { seeking = true; timeEl.textContent = `${fmtTime(Number(seek.value))} / ${fmtTime(v.duration)}`; resetAutoHideControls(); };
+  seek.onchange = () => {
+    v.currentTime = Number(seek.value);
+    seeking = false;
+    stagePlaybackProgress(curKey, v.currentTime, v.duration);
+    flushPlaybackProgress(curKey);
+    broadcastParty({ type: "seek", time: v.currentTime });
+  };
+
+  muteBtn.onclick = () => {
+    v.muted = !v.muted; muteBtn.textContent = v.muted || v.volume === 0 ? "🔇" : "🔊";
+    vol.value = v.muted ? 0 : v.volume; resetAutoHideControls();
+  };
+  vol.oninput = () => {
+    const val = Number(vol.value); v.volume = val; v.muted = val === 0;
+    muteBtn.textContent = v.muted || val === 0 ? "🔇" : "🔊"; resetAutoHideControls();
+  };
+
+  fsBtn.onclick = () => {
+    const target = $("player");
+    if (v.webkitEnterFullscreen) {
+      try { v.webkitEnterFullscreen(); } catch {}
+    } else if (!document.fullscreenElement && target.requestFullscreen) {
+      target.requestFullscreen().catch(() => {});
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    resetAutoHideControls();
+  };
+
+  let lastTapTime = 0;
+  v.onclick = (e) => {
+    const now = Date.now();
+    if (now - lastTapTime < 280) {
+      const rect = $("playerBody").getBoundingClientRect();
+      seekBy(e.clientX < rect.left + rect.width / 2 ? -10 : 10); lastTapTime = 0;
+    } else {
+      lastTapTime = now;
+      if ($("player").classList.contains("ui-hidden")) resetAutoHideControls();
+      else { $("player").classList.add("ui-hidden"); clearTimeout(autoHideTimer); }
+    }
+  };
+
+  v._seekBy = seekBy;
+  const prevCleanup = v._cleanupControls;
+  v._cleanupControls = () => {
+    if (prevCleanup) prevCleanup();
+    if (rafId) cancelAnimationFrame(rafId);
+    v.removeEventListener("loadedmetadata", syncTime); v.removeEventListener("timeupdate", scheduleSync);
+  };
+}
+
+function renderEmbedPlayer(title, embedUrl, opts = {}) {
+  stopStream();
+  $("playingTitle").textContent = title || "Đang phát";
+  $("player").classList.add("open"); $("detail").classList.remove("open");
+  renderPlayerSourceSwitch(); $("eps").innerHTML = ""; $("customControls").style.display = "none";
+  if ($("embedSyncWarn")) $("embedSyncWarn").hidden = false;
+  if (opts.eps && opts.eps.length) renderEps(opts);
+  updateMediaSessionMetadata(title, opts.group, opts.ep || 0, opts.eps || []);
+
+  const body = $("playerBody"), f = document.createElement("iframe");
+  f.src = safeProtocolUrl(embedUrl); f.allowFullscreen = true;
+  f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+  f.style.cssText = "width:100%;height:78vh;max-width:1120px;border:0;border-radius:14px;background:#000";
+  body.appendChild(f); resetAutoHideControls();
+}
+
+function renderStreamError(body, title, opts, primaryUrl) {
+  if (opts.group && tryAutoFallbackSource(opts.group, opts.ep || 0)) return;
+  if (!body || body.querySelector(".stream-err-box")) return;
+  const fallbackEmbed = opts?.embedUrl && opts.embedUrl !== primaryUrl ? opts.embedUrl : "";
+  const errDiv = document.createElement("div");
+  errDiv.className = "empty stream-err-box";
+  errDiv.style.cssText = "position:absolute;z-index:54;background:rgba(36,41,51,.94);border-radius:16px;border:1px solid rgba(255,255,255,.14)";
+  const msg = opts?.isBannerVideo
+    ? "Không tìm thấy hoặc không phát được video banner (kiểm tra ./banner-video.mp4)."
+    : "Luồng phát trực tiếp từ server này hiện không phản hồi hoặc bị chặn.";
+  errDiv.innerHTML = `
+    <div>${esc(msg)}</div>
+    <div class="btns" style="justify-content:center">
+      ${fallbackEmbed ? `<button type="button" class="btn primary" id="switchEmbedBtn">Chuyển sang trình phát dự phòng</button>` : ""}
+      ${primaryUrl && !opts?.isBannerVideo ? `<a class="btn" href="${esc(primaryUrl)}" target="_blank" rel="noopener">Mở link gốc</a>` : ""}
+    </div>`;
+  body.appendChild(errDiv);
+  const swBtn = errDiv.querySelector("#switchEmbedBtn");
+  if (swBtn && fallbackEmbed) swBtn.onclick = () => renderEmbedPlayer(title, fallbackEmbed, opts);
+}
+
+const prefetchedNextUrls = new Set();
+function prefetchNextEpisodeManifest(opts) {
+  if (!opts?.eps || typeof opts.ep !== "number") return;
+  const nextEp = opts.eps[opts.ep + 1];
+  const nextUrl = nextEp ? (nextEp.m3u8 || nextEp.video) : "";
+  if (!nextUrl || !isHlsUrl(nextUrl) || prefetchedNextUrls.has(nextUrl)) return;
+  prefetchedNextUrls.add(nextUrl);
+  fetch(nextUrl, { mode: "cors" }).catch(() => {});
+}
+
+async function playStream(title, url, opts = {}) {
+  url = safeProtocolUrl((url || "").trim());
+  if (!url) return alert("Chưa có link hoặc file video.");
+  if (!isDirect(url)) { renderEmbedPlayer(title, url, opts); return; }
+
+  stopStream();
+  if ($("embedSyncWarn")) $("embedSyncWarn").hidden = true;
+  nextEpCountdownDismissed = false;
+  $("playingTitle").textContent = title || "Đang phát";
+  $("player").classList.add("open"); $("detail").classList.remove("open");
+
+  renderPlayerSourceSwitch();
+  const body = $("playerBody");
+  $("eps").innerHTML = ""; $("customControls").style.display = "none";
+  if (opts.eps && opts.eps.length) renderEps(opts);
+
+  const stage = document.createElement("div"); stage.className = "video-stage"; stage.id = "videoStage";
+  const v = document.createElement("video"); v.id = "videoEl"; v.preload = "auto";
+  v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  stage.appendChild(v); body.appendChild(stage);
+
+  const angle = Number(opts.rotate || 0);
+  setupBottomControls(v, opts);
+  bindMediaSessionHandlers(v, opts);
+  updateMediaSessionMetadata(title, opts.group, opts.ep || 0, opts.eps || []);
+  resetAutoHideControls();
+  updatePlayerNetBadge();
+
+  fitStageToViewport(stage, v, angle);
+  let resizeRaf = null;
+  const onResize = () => { if (resizeRaf) cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(() => fitStageToViewport(stage, v, angle)); };
+  window.addEventListener("resize", onResize, { passive: true });
+  stage._cleanupResize = () => { if (resizeRaf) cancelAnimationFrame(resizeRaf); window.removeEventListener("resize", onResize); };
+
+  curKey = hash(url);
+  const saved = ls.get(curKey, 0);
+  const targetStart = typeof opts.startTime === "number" && opts.startTime > 0 ? opts.startTime : saved;
+  const shouldPlay = opts.autoPlay !== false;
+
+  const applyStartTime = () => {
+    if (typeof targetStart === "number" && targetStart > 1) {
+      if (!Number.isFinite(v.duration) || v.duration <= 0 || targetStart < v.duration - 2) {
+        try { v.currentTime = targetStart; } catch {}
+      }
+    }
+  };
+
+  const resume = () => {
+    fitStageToViewport(stage, v, angle);
+    applyStartTime();
+    if (shouldPlay) {
+      if (opts.fromParty) safePlayFromParty(v, targetStart);
+      else v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  };
+
+  const canNativeHls = Boolean(v.canPlayType("application/vnd.apple.mpegurl"));
+  if (isHlsUrl(url) && !canNativeHls) {
+    try { await ensureHlsLib(); } catch {}
+    if (window.Hls && Hls.isSupported()) {
+      hls = new Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        startFragPrefetch: true,
+        maxBufferLength: 35,
+        maxMaxBufferLength: 75,
+        backBufferLength: 20,
+        abrEwmaDefaultEstimate: 5000000
+      });
+      hls.loadSource(url);
+      hls.attachMedia(v);
+      hls.on(Hls.Events.FRAG_LOADED, (_, data) => {
+        const stats = data?.frag?.stats;
+        if (!stats || !stats.loading) return;
+        const durationSec = Math.max(0.01, (stats.loading.end - stats.loading.start) / 1000);
+        const bytes = stats.total || stats.loaded || 0;
+        const mbps = (bytes * 8) / (durationSec * 1_000_000);
+        const ttfbMs = Math.round((stats.loading.first || stats.loading.end) - stats.loading.start);
+        updatePlayerNetBadge({ mbps, latencyMs: ttfbMs });
+      });
+      hls.on(Hls.Events.MANIFEST_PARSED, resume);
+      hls.on(Hls.Events.ERROR, (_, d) => {
+        if (d.fatal) {
+          if (opts.embedUrl && opts.embedUrl !== url) renderEmbedPlayer(title, opts.embedUrl, opts);
+          else renderStreamError(body, title, opts, url);
+        }
+      });
+    } else {
+      v.src = url;
+      v.addEventListener("loadedmetadata", resume, { once: true });
+    }
+  } else {
+    v.src = url;
+    v.addEventListener("loadedmetadata", resume, { once: true });
+    v.onerror = () => {
+      if (opts.embedUrl && opts.embedUrl !== url) renderEmbedPlayer(title, opts.embedUrl, opts);
+      else renderStreamError(body, title, opts, url);
+    };
+  }
+
+  const goNextEpisode = () => {
+    hideNextEpCountdown();
+    if (opts.eps && opts.ep + 1 < opts.eps.length) {
+      const nextEp = opts.ep + 1;
+      broadcastParty({ type: "episode", uid: opts.group.uid, ep: nextEp, variantIdx: activeVariantIndex, movie: serializeMovieForParty(opts.group, nextEp, activeVariantIndex) });
+      playGroup(opts.group, nextEp, activeVariantIndex);
+    }
+  };
+
+  let last = 0, didPrefetchNext = false;
+  v.addEventListener("timeupdate", () => {
+    const t = v.currentTime;
+    if (curKey && t > 2 && Math.abs(t - last) > 3) {
+      last = t;
+      stagePlaybackProgress(curKey, t, v.duration || 0);
+    }
+    if (!didPrefetchNext && Number.isFinite(v.duration) && v.duration > 30 && (t / v.duration) >= 0.7) {
+      didPrefetchNext = true;
+      prefetchNextEpisodeManifest(opts);
+    }
+    const hasNext = opts.eps && opts.ep + 1 < opts.eps.length;
+    if (hasNext && !nextEpCountdownDismissed && Number.isFinite(v.duration) && v.duration > 45) {
+      const rem = Math.ceil(v.duration - t);
+      if (rem > 0 && rem <= 15) {
+        const box = $("nextEpCountdown");
+        const txt = $("nextEpCountdownText");
+        if (box && txt) {
+          txt.textContent = `Tập tiếp theo sau ${rem}s...`;
+          box.classList.add("show");
+          $("nextEpNowBtn").onclick = goNextEpisode;
+          $("nextEpCancelBtn").onclick = () => { nextEpCountdownDismissed = true; hideNextEpCountdown(); };
+        }
+      } else {
+        hideNextEpCountdown();
+      }
+    }
+  });
+
+  let lastSeekSentAt = 0;
+  v.addEventListener("seeked", () => {
+    if (!Number.isFinite(v.currentTime)) return;
+    stagePlaybackProgress(curKey, v.currentTime, v.duration || 0);
+    flushPlaybackProgress(curKey);
+    if (suppressPartySync) return;
+    const now = Date.now();
+    if (now - lastSeekSentAt < 250) return;
+    lastSeekSentAt = now;
+    broadcastParty({ type: "seek", time: v.currentTime });
+  });
+
+  v.onended = () => {
+    stagePlaybackProgress(curKey, v.duration || 0, v.duration || 0);
+    flushPlaybackProgress(curKey);
+    goNextEpisode();
+  };
+}
+
+function stopStream() {
+  flushPlaybackProgress(curKey);
+  releaseScreenWakeLock();
+  hidePartyUnlockBtn();
+  hideNextEpCountdown();
+  if ($("embedSyncWarn")) $("embedSyncWarn").hidden = true;
+  clearTimeout(autoHideTimer);
+  clearTimeout(paceResetTimer);
+  if (partyHeartbeatTimer) { clearInterval(partyHeartbeatTimer); partyHeartbeatTimer = null; }
+  const stage = $("videoStage");
+  if (stage && stage._cleanupResize) stage._cleanupResize();
+  const v = $("videoEl");
+  if (v) { if (v._cleanupControls) v._cleanupControls(); v.pause(); v.removeAttribute("src"); v.load(); }
+  if (hls) { hls.destroy(); hls = null; }
+  $("customControls").style.display = "none";
+  $("playerBody").innerHTML = "";
+  curKey = null;
+}
+
+function closePlayer() {
+  stopStream(); clearSleepTimer();
+  $("player").classList.remove("ui-hidden");
+  const netBadge = $("playerNetBadge");
+  if (netBadge) netBadge.style.display = "none";
+  activePlayerGroup = null;
+  $("playerSources").innerHTML = ""; $("eps").innerHTML = "";
+  $("player").classList.remove("open");
+  renderCurrentView();
+}
+
+function renderPlayerSourceSwitch() {
+  const box = $("playerSources"); box.innerHTML = "";
+  const variants = activePlayerGroup?.variants || [];
+  if (variants.length <= 1) return;
+  variants.forEach((vr, idx) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (idx === activeVariantIndex ? " active" : "");
+    const m = apiLatencyMap.get(vr.sourceName);
+    b.textContent = `Nguồn: ${vr.sourceName}${m?.ok ? ` (${m.ms}ms)` : ""}`;
+    b.onclick = () => {
+      activePlayerGroup.selectedIdx = idx;
+      activePlayerGroup._autoTriedStart = idx;
+      const curEp = Number($("eps")?.dataset?.currentEp || 0);
+      broadcastParty({
+        type: "episode",
+        uid: activePlayerGroup.uid,
+        ep: curEp,
+        variantIdx: idx,
+        movie: serializeMovieForParty(activePlayerGroup, curEp, idx)
+      });
+      playGroup(activePlayerGroup, curEp, idx);
+    };
+    box.appendChild(b);
+  });
+}
+
+function renderEps(o) {
+  const box = $("eps");
+  box.dataset.currentEp = String(o.ep || 0);
+  let activeBtn = null;
+  o.eps.forEach((e, i) => {
+    const b = document.createElement("button");
+    const isCur = i === o.ep;
+    b.className = "tab" + (isCur ? " active" : "");
+    b.textContent = e.name || "Tập " + (i + 1);
+    if (isCur) activeBtn = b;
+    b.onclick = () => {
+      broadcastParty({ type: "episode", uid: o.group.uid, ep: i, variantIdx: activeVariantIndex, movie: serializeMovieForParty(o.group, i, activeVariantIndex) });
+      playGroup(o.group, i, activeVariantIndex);
+    };
+    box.appendChild(b);
+  });
+  if (activeBtn) requestAnimationFrame(() => activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }));
+}
+
+async function playGroup(group, ep = 0, variantIdx = null, playOpts = {}) {
+  if (!group) return;
+  if (group.isCustomBanner) {
+    const vid = (CONFIG.BANNER_VIDEO_URL || "").trim();
+    if (!vid) return alert("Bạn chưa thêm file video ./banner-video.mp4.");
+    playStream(group.name, vid, { rotate: CONFIG.BANNER_VIDEO_ROTATE, isBannerVideo: true, ...playOpts });
+    return;
+  }
+  const reqId = ++detailReqSeq;
+  activePlayerGroup = group;
+  if (typeof variantIdx === "number") group.selectedIdx = variantIdx;
+  else if (typeof group._autoTriedStart !== "number") group._autoTriedStart = group.selectedIdx || 0;
+  activeVariantIndex = group.selectedIdx || 0;
+  const variant = getActiveVariant(group);
+
+  let eps = variant.episodes;
+  if (!eps.length && !variant.video && variant.slug && variant.source) {
+    stopStream();
+    $("playingTitle").textContent = `${group.name} [${variant.sourceName}] — Đang tải tập...`;
+    $("playerBody").innerHTML = '<p class="empty">Đang lấy danh sách tập từ nguồn...</p>';
+    $("eps").innerHTML = ""; renderPlayerSourceSwitch();
+    $("player").classList.add("open"); $("detail").classList.remove("open");
+    try { eps = await fetchDetail(variant); }
+    catch (e) {
+      if (reqId !== detailReqSeq) return;
+      if (!tryAutoFallbackSource(group, ep)) $("playerBody").innerHTML = `<p class="empty">Nguồn ${esc(variant.sourceName)} lỗi (${esc(e.message)}).</p>`;
+      return;
+    }
+    if (reqId !== detailReqSeq) return;
+  }
+
+  const safeEp = eps.length ? Math.min(ep, eps.length - 1) : 0;
+  const chosenEp = eps.length ? (eps[safeEp] || eps[0]) : null;
+  const url = chosenEp ? (chosenEp.m3u8 || chosenEp.video || chosenEp.embed) : variant.video;
+  const embedUrl = chosenEp?.embed || "";
+
+  if (!url) {
+    if (tryAutoFallbackSource(group, safeEp)) return;
+    const msg = `Nguồn ${esc(variant.sourceName)} hiện chưa có tập / link phát.`;
+    if ($("player").classList.contains("open")) {
+      $("playingTitle").textContent = `${group.name} [${variant.sourceName}]`;
+      $("playerBody").innerHTML = `<p class="empty">${msg}</p>`;
+      $("eps").innerHTML = ""; renderPlayerSourceSwitch();
+    } else alert(msg);
+    return;
+  }
+
+  hist = [{ uid: group.uid, ep: safeEp, ts: Date.now() }, ...hist.filter((h) => h.uid !== group.uid)].slice(0, 30);
+  ls.set(pKey("ms_hist"), hist); rememberMovieSnapshot(group);
+
+  if (!playOpts.fromParty && party.conns.length > 0) {
+    broadcastParty({
+      type: "sync_state",
+      movie: serializeMovieForParty(group, safeEp, activeVariantIndex),
+      ep: safeEp, variantIdx: activeVariantIndex,
+      time: playOpts.startTime || 0, isPlaying: playOpts.autoPlay !== false
+    });
+  }
+
+  const epText = eps.length ? ` - ${eps[safeEp].name || "Tập " + (safeEp + 1)}` : "";
+  const srcSuffix = variant.sourceName ? ` [${variant.sourceName}]` : "";
+  playStream(`${group.name}${epText}${srcSuffix}`, url, eps.length ? { eps, ep: safeEp, group, embedUrl, ...playOpts } : { embedUrl, group, ep: safeEp, ...playOpts });
+}
+
+function rememberMovieSnapshot(group) {
+  if (!group || !group.uid || group.isCustomBanner) return;
+  const vr = getActiveVariant(group);
+  favItemsCache[group.uid] = {
+    groupKey: group.groupKey || group.uid, uid: group.uid, name: group.name,
+    originName: group.originName || "", img: vr?.img || group.img,
+    type: group.type || "Phim Lẻ", bannerType: group.bannerType || "Movie",
+    desc: vr?.desc || group.desc || "", year: group.year || "",
+    variants: Array.isArray(group.variants) ? group.variants : [vr], selectedIdx: group.selectedIdx || 0
+  };
+  ls.set(pKey("ms_fav_items"), favItemsCache);
+}
+function removeFromHistory(group) {
+  if (!group) return;
+  hist = hist.filter((h) => h.uid !== group.uid); ls.set(pKey("ms_hist"), hist);
+  const vr = getActiveVariant(group);
+  [vr?.video, ...(vr?.episodes || []).flatMap((e) => [e.video, e.m3u8])].filter(Boolean).forEach((u) => {
+    const k = hash(u); pendingProgressMap.delete(k); ls.del(k); ls.del(k + "_d");
+  });
+  renderCurrentView();
+}
+function clearAllHistory() { hist = []; ls.set(pKey("ms_hist"), hist); renderCurrentView(); }
+function toggleFav(group) {
+  const uid = typeof group === "string" ? group : group.uid;
+  favs = favs.includes(uid) ? favs.filter((x) => x !== uid) : [uid, ...favs];
+  if (typeof group === "object" && favs.includes(uid)) rememberMovieSnapshot(group);
+  ls.set(pKey("ms_fav"), favs); updateNavBadges();
+}
+function toggleNyFav(group) {
+  const uid = typeof group === "string" ? group : group.uid;
+  nyFavs = nyFavs.includes(uid) ? nyFavs.filter((x) => x !== uid) : [uid, ...nyFavs];
+  if (typeof group === "object" && nyFavs.includes(uid)) rememberMovieSnapshot(group);
+  ls.set(pKey("ms_ovaltine_fav"), nyFavs); updateNavBadges();
+}
+function getAllKnownMovies() {
+  const map = new Map();
+  Object.values(favItemsCache).forEach((m) => { if (m?.uid) map.set(m.uid, m); });
+  (state.trendingWeek || []).forEach((m) => { if (m?.uid) map.set(m.uid, m); });
+  (state.trendingMonth || []).forEach((m) => { if (m?.uid) map.set(m.uid, m); });
+  (state.genreMovies || []).forEach((m) => { if (m?.uid) map.set(m.uid, m); });
+  state.banners.forEach((m) => { if (m?.uid) map.set(m.uid, m); });
+  state.movies.forEach((m) => { if (m?.uid) map.set(m.uid, m); });
+  return Array.from(map.values());
+}
+
+function buildBackupPayload() {
+  lastBackupTs = Date.now(); ls.set(pKey("ms_last_backup_at"), lastBackupTs); updateBackupHint();
+  return JSON.stringify({
+    app: "MILOPHIM", profile: getActiveProfile(), exportedAt: new Date(lastBackupTs).toISOString(),
+    favs, nyFavs, favItemsCache, hist, movieNotes, searchHistory
+  }, null, 2);
+}
+
+function restoreBackupPayload(rawText) {
+  const data = JSON.parse(rawText);
+  if (!data || typeof data !== "object") throw new Error("Dữ liệu không hợp lệ");
+  if (Array.isArray(data.favs)) { favs = data.favs; ls.set(pKey("ms_fav"), favs); }
+  if (Array.isArray(data.nyFavs)) { nyFavs = data.nyFavs; ls.set(pKey("ms_ovaltine_fav"), nyFavs); }
+  if (data.favItemsCache && typeof data.favItemsCache === "object") { favItemsCache = data.favItemsCache; ls.set(pKey("ms_fav_items"), favItemsCache); }
+  if (Array.isArray(data.hist)) { hist = data.hist; ls.set(pKey("ms_hist"), hist); }
+  if (data.movieNotes && typeof data.movieNotes === "object") { movieNotes = data.movieNotes; ls.set(pKey("ms_notes"), movieNotes); }
+  if (Array.isArray(data.searchHistory)) { searchHistory = data.searchHistory.slice(0, 5); ls.set(pKey("ms_search_hist"), searchHistory); }
+  updateNavBadges(); renderCurrentView();
+}
+
+function pickRandomMovieTonight() {
+  const all = getAllKnownMovies().filter((m) => !m.isCustomBanner);
+  const nyPool = nyFavs.map((u) => all.find((m) => m.uid === u)).filter(Boolean);
+  const favPool = favs.map((u) => all.find((m) => m.uid === u)).filter(Boolean);
+  const pool = nyPool.length ? nyPool : (favPool.length ? favPool : all);
+  if (!pool.length) return alert("Chưa có phim nào để chọn ngẫu nhiên.");
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  const sourceLabel = nyPool.length ? "Phim của ovaltine" : (favPool.length ? `Danh sách của ${getActiveProfile().name}` : "Kho phim");
+  showSeekToast(`🎲 Gợi ý (${sourceLabel}): ${chosen.name}`);
+  openDetail(chosen);
+}
+
+function getEpisodeWatchInfo(group, epIdx) {
+  const vr = getActiveVariant(group);
+  const epObj = vr?.episodes?.[epIdx];
+  const urls = [epObj?.m3u8, epObj?.video, epObj?.embed].filter(Boolean);
+  for (const u of urls) {
+    const k = hash(u);
+    const p = pendingProgressMap.get(k)?.time ?? ls.get(k, 0);
+    const d = pendingProgressMap.get(k)?.duration ?? ls.get(k + "_d", 0);
+    if (p > 0 && d > 0) {
+      const pct = Math.min(100, Math.round((p / d) * 100));
+      return { pct, watched: pct >= 85, watching: pct > 2 && pct < 85 };
+    }
+  }
+  return { pct: 0, watched: false, watching: false };
+}
+
+function renderEpisodesRowsHtml(eps) {
+  if (!Array.isArray(eps) || !eps.length) return `<div class="meta" style="margin:0">Chưa có danh sách tập phát cho nguồn này.</div>`;
+  const indexed = eps.map((ep, idx) => ({ ...ep, origIdx: idx }));
+  const vietsub = indexed.filter((e) => e.audio !== "Lồng tiếng" && e.audio !== "Thuyết minh");
+  const dubbed = indexed.filter((e) => e.audio === "Lồng tiếng" || e.audio === "Thuyết minh");
+  if (vietsub.length && dubbed.length) {
+    return `
+      <div class="eps-group-row"><div class="eps-group-label">Vietsub (${vietsub.length} tập)</div><div class="ep-list">${vietsub.map((e) => `<button class="ep-pill" data-ep="${e.origIdx}">${esc(e.shortName || e.name)}</button>`).join("")}</div></div>
+      <div class="eps-group-row"><div class="eps-group-label">Lồng tiếng (${dubbed.length} tập)</div><div class="ep-list">${dubbed.map((e) => `<button class="ep-pill" data-ep="${e.origIdx}">${esc(e.shortName || e.name)}</button>`).join("")}</div></div>`;
+  }
+  return `<div class="eps-group-row"><div class="eps-group-label">${dubbed.length ? "Lồng tiếng" : "Vietsub"} (${indexed.length} tập)</div><div class="ep-list">${indexed.map((e) => `<button class="ep-pill" data-ep="${e.origIdx}">${esc(e.shortName || e.name)}</button>`).join("")}</div></div>`;
+}
+
+function bindEpisodeClicks(group, containerEl) {
+  if (!containerEl) return;
+  const lastEpIdx = (hist.find((h) => h.uid === group.uid) || {}).ep;
+  const pills = Array.from(containerEl.querySelectorAll("[data-ep]"));
+  let targetScrollBtn = null;
+
+  pills.forEach((btn) => {
+    const epIdx = Number(btn.dataset.ep || 0);
+    const info = getEpisodeWatchInfo(group, epIdx);
+    const isLastOpened = typeof lastEpIdx === "number" && epIdx === lastEpIdx;
+    const isBeforeLast = typeof lastEpIdx === "number" && epIdx < lastEpIdx;
+
+    if (info.watched || (isBeforeLast && !info.watching)) {
+      btn.classList.add("watched");
+    } else if (info.watching || isLastOpened) {
+      btn.classList.add("watching");
+      targetScrollBtn = btn;
+      if (info.pct > 0) {
+        btn.title = `Đang xem dở (${info.pct}%)`;
+        btn.insertAdjacentHTML("beforeend", `<span class="ep-prog"><i style="width:${info.pct}%"></i></span>`);
+      }
+    }
+
+    btn.onclick = () => {
+      broadcastParty({
+        type: "episode",
+        uid: group.uid,
+        ep: epIdx,
+        variantIdx: group.selectedIdx || 0,
+        movie: serializeMovieForParty(group, epIdx, group.selectedIdx || 0)
+      });
+      playGroup(group, epIdx, group.selectedIdx || 0);
+    };
+  });
+
+  if (targetScrollBtn) {
+    requestAnimationFrame(() =>
+      targetScrollBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
+    );
+  }
+}
+
+function openCustomBannerDetail(group) {
+  const sheet = $("sheet"); sheet.className = "sheet love-sheet";
+  const photos = Array.isArray(CONFIG.BANNER_DETAIL_PHOTOS) && CONFIG.BANNER_DETAIL_PHOTOS.length ? CONFIG.BANNER_DETAIL_PHOTOS : ["./detail-1.webp", "./detail-2.webp"];
+  const message = CONFIG.BANNER_DETAIL_MESSAGE || "milo yêu ovaltine nhất trên đời 💗";
+  sheet.innerHTML = `
+    <div class="love-photos">${photos.map((src, i) => `<div class="love-photo-card"><img src="${esc(safeProtocolUrl(src))}" alt="Ảnh kỷ niệm ${i + 1}" onerror="this.src='${esc(CONFIG.FALLBACK_IMG)}'" /></div>`).join("")}</div>
+    <div class="love-caption">${esc(message)}</div>
+    <div class="love-actions"><button class="btn primary" id="dPlay">Phát video</button><button class="btn" id="dClose">Đóng</button></div>`;
+  $("dPlay").onclick = () => playGroup(group);
+  $("dClose").onclick = () => $("detail").classList.remove("open");
+  $("detail").classList.add("open");
+}
+
+function openDetail(group) {
+  if (group?.isCustomBanner) { openCustomBannerDetail(group); return; }
+  const reqId = ++detailReqSeq;
+  const sheet = $("sheet"); sheet.className = "sheet";
+  const curVar = getActiveVariant(group);
+  const hasMulti = Array.isArray(group.variants) && group.variants.length > 1;
+  const cleanDesc = stripHtml(curVar?.desc || group.desc);
+  const savedNote = movieNotes[group.uid] || "";
+
+  const refreshAllSourceBadges = async () => {
+    for (const v of group.variants || []) {
+      try { await fetchDetail(v); } catch {}
+      const badge = sheet.querySelector(`[data-ms-badge="${v.sourceName}"]`);
+      const m = apiLatencyMap.get(v.sourceName);
+      if (badge && m) {
+        badge.className = "source-ms " + (!m.ok ? "slow" : m.ms < 450 ? "fast" : m.ms < 1100 ? "mid" : "slow");
+        badge.textContent = !m.ok ? "lỗi" : `${m.ms}ms`;
+      }
+    }
+  };
+
+  const sourceButtonsHtml = hasMulti
+    ? `<div class="source-switch">
+        <span class="source-switch-label">Nguồn:</span>
+        ${group.variants.map((v, i) => `
+          <button type="button" class="source-pill${i === (group.selectedIdx || 0) ? " active" : ""}" data-vidx="${i}">
+            <span>${esc(v.sourceName)}</span>
+            ${formatMsBadge(v.sourceName)}
+          </button>
+        `).join("")}
+        <button type="button" class="source-pill" id="pingSourcesInlineBtn" title="Đo phản hồi API các nguồn">⚡ Đo ms</button>
+      </div>`
+    : (curVar?.sourceName ? `<div class="source-switch"><span class="source-switch-label">Nguồn:</span><span class="source-pill active"><span>${esc(curVar.sourceName)}</span>${formatMsBadge(curVar.sourceName)}</span></div>` : "");
+
+  const initialEpsHtml = curVar?.episodes?.length
+    ? renderEpisodesRowsHtml(curVar.episodes)
+    : `<div class="meta" style="margin:0">${curVar?.slug && curVar?.source ? "Đang tải danh sách tập..." : "Chưa có tập phát."}</div>`;
+
+  sheet.innerHTML = `
+    <img src="${esc(safeProtocolUrl(curVar?.img || group.img))}" alt="" onerror="this.src='${esc(CONFIG.FALLBACK_IMG)}'" />
+    <div>
+      <h2>${esc(group.name)}</h2>
+      <div class="meta">${esc([group.year, group.type, curVar?.sourceName ? "Nguồn: " + curVar.sourceName : ""].filter(Boolean).join(" • "))}</div>
+      <div class="meta" id="dEpCount">${curVar?.episodes?.length ? curVar.episodes.length + " tập" : (curVar?.slug && curVar?.source ? "Đang kiểm tra tập..." : "")}</div>
+    </div>
+    ${sourceButtonsHtml}
+    <div class="eps-box" id="dEpsBox">${initialEpsHtml}</div>
+    <div class="note-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12.5px;font-weight:700;color:#ffd6ea">📝 Ghi chú của ${esc(getActiveProfile().name)}</span>
+        <span id="noteSavedHint" style="font-size:11.5px;color:#8ef0ba"></span>
+      </div>
+      <textarea id="movieNoteInput" placeholder="Viết cảm nhận, đánh giá điểm, tập đáng nhớ...">${esc(savedNote)}</textarea>
+    </div>
+    <p class="desc" id="dDesc">${esc(cleanDesc) || "Chưa có mô tả."}</p>
+    <div class="btns">
+      <button class="btn primary" id="dPlay">Phát</button>
+      <button class="btn" id="dFav"></button>
+      <button class="btn" id="dNyFav"></button>
+      <button class="btn" id="dClose">Đóng</button>
+    </div>`;
+
+  bindEpisodeClicks(group, $("dEpsBox"));
+  const pingBtn = sheet.querySelector("#pingSourcesInlineBtn");
+  if (pingBtn) pingBtn.onclick = refreshAllSourceBadges;
+  if (hasMulti) refreshAllSourceBadges();
+
+  const noteEl = $("movieNoteInput");
+  noteEl.oninput = () => {
+    movieNotes[group.uid] = noteEl.value; ls.set(pKey("ms_notes"), movieNotes); rememberMovieSnapshot(group);
+    if ($("noteSavedHint")) $("noteSavedHint").textContent = "Đã lưu";
+  };
+
+  if (hasMulti) {
+    sheet.querySelectorAll("[data-vidx]").forEach((btn) => {
+      btn.onclick = () => { group.selectedIdx = Number(btn.dataset.vidx); openDetail(group); };
+    });
+  }
+
+  const favBtn = $("dFav");
+  const paintFav = () => { const on = favs.includes(group.uid); favBtn.textContent = on ? "✓ Trong danh sách" : `+ Danh sách của ${getActiveProfile().name}`; favBtn.classList.toggle("on", on); };
+  paintFav(); favBtn.onclick = () => { toggleFav(group); paintFav(); renderCurrentView(); };
+
+  const nyFavBtn = $("dNyFav");
+  const paintNyFav = () => { const on = nyFavs.includes(group.uid); nyFavBtn.textContent = on ? "💗 Phim của ny (Đã lưu)" : "💗 Phim của ny"; nyFavBtn.classList.toggle("ny-on", on); };
+  paintNyFav(); nyFavBtn.onclick = () => { toggleNyFav(group); paintNyFav(); renderCurrentView(); };
+
+  const lastHist = hist.find((h) => h.uid === group.uid);
+  const resumeEp = typeof lastHist?.ep === "number" ? lastHist.ep : 0;
+  const updatePlayBtnLabel = () => {
+    const epsList = getActiveVariant(group)?.episodes || [];
+    if (lastHist && epsList.length) {
+      const epInfo = getEpisodeWatchInfo(group, resumeEp);
+      const epName = epsList[resumeEp]?.shortName || `Tập ${resumeEp + 1}`;
+      $("dPlay").textContent = epInfo.watching
+        ? `▶ Tiếp tục ${epName} (${epInfo.pct}%)`
+        : `▶ Tiếp tục ${epName}`;
+    } else {
+      $("dPlay").textContent = "Phát";
+    }
+  };
+  updatePlayBtnLabel();
+  $("dPlay").onclick = () => playGroup(group, resumeEp, group.selectedIdx || 0);
+  $("dClose").onclick = () => $("detail").classList.remove("open");
+  $("detail").classList.add("open");
+
+  if (curVar && !curVar.episodes.length && curVar.slug && curVar.source) {
+    fetchDetail(curVar).then((eps) => {
+      if (reqId !== detailReqSeq || !$("detail").classList.contains("open")) return;
+      const badge = sheet.querySelector(`[data-ms-badge="${curVar.sourceName}"]`);
+      const m = apiLatencyMap.get(curVar.sourceName);
+      if (badge && m) {
+        badge.className = "source-ms " + (!m.ok ? "slow" : m.ms < 450 ? "fast" : m.ms < 1100 ? "mid" : "slow");
+        badge.textContent = !m.ok ? "lỗi" : `${m.ms}ms`;
+      }
+      if ($("dEpCount")) $("dEpCount").textContent = eps.length ? eps.length + " tập" : "Chưa có tập phát";
+      if ($("dEpsBox")) {
+        $("dEpsBox").innerHTML = renderEpisodesRowsHtml(eps);
+        bindEpisodeClicks(group, $("dEpsBox"));
+        updatePlayBtnLabel();
+      }
+      const nextDesc = stripHtml(curVar.desc || group.desc);
+      if ($("dDesc") && nextDesc) $("dDesc").textContent = nextDesc;
+    }).catch(() => {
+      if (reqId !== detailReqSeq || !$("detail").classList.contains("open")) return;
+      if ($("dEpCount")) $("dEpCount").textContent = "";
+      if ($("dEpsBox")) $("dEpsBox").innerHTML = `<div class="meta" style="margin:0">Không tải được danh sách tập từ nguồn này.</div>`;
+    });
+  }
+}
+$("detail").onclick = (e) => { if (e.target.id === "detail") e.target.classList.remove("open"); };
+
+function buildCustomBannerGroup() {
+  const imgUrl = safeProtocolUrl((CONFIG.BANNER_IMG_URL || "").trim()) || CONFIG.FALLBACK_BANNER;
+  const videoUrl = safeProtocolUrl((CONFIG.BANNER_VIDEO_URL || "").trim());
+  const title = CONFIG.BANNER_CUSTOM_TITLE || "milo 💗 olvantine";
+  const tag = CONFIG.BANNER_CUSTOM_TAG || "18/11/2026";
+  return {
+    groupKey: "custom_banner_milo_olvantine", uid: "custom_banner_milo_olvantine", isCustomBanner: true,
+    name: title, originName: "", img: imgUrl, type: "Kỷ niệm", bannerType: "Home", desc: "", year: tag,
+    variants: [{ uid: "custom_banner_milo_olvantine", sourceName: "", name: title, img: imgUrl, video: videoUrl, desc: "", year: tag, episodes: [] }],
+    selectedIdx: 0
+  };
+}
+
+function renderBannerTabs() {
+  const el = $("bannerTabs"); el.innerHTML = "";
+  BANNER_TYPES.forEach((t) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (state.tab === t ? " active" : "");
+    b.textContent = t;
+    b.onclick = () => { state.tab = t; ls.set("ms_last_tab", t); renderBannerTabs(); renderBanner(); renderCurrentView(); };
+    el.appendChild(b);
+  });
+}
+
+function renderGenreBar() {
+  const bar = $("genreBar"); if (!bar) return;
+  bar.innerHTML = "";
+
+  const gachaBtn = document.createElement("button");
+  gachaBtn.className = "chip gacha-chip"; gachaBtn.textContent = "🎲 Random phim tối nay";
+  gachaBtn.onclick = pickRandomMovieTonight; bar.appendChild(gachaBtn);
+
+  QUICK_FILTERS.forEach((f) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (state.genre === f.id ? " active" : ""); b.textContent = f.label;
+    b.onclick = async () => {
+      state.genre = f.id; ls.set("ms_last_genre", f.id); renderGenreBar();
+      if (!f.query) { state.genreMovies = null; state.genreLoading = false; renderCurrentView(); return; }
+      state.genreLoading = true; renderCurrentView();
+      const res = await searchAllSources(f.query);
+      if (state.genre === f.id) { state.genreLoading = false; state.genreMovies = Array.isArray(res) ? res : []; renderCurrentView(); }
+    };
+    bar.appendChild(b);
+  });
+}
+
+function renderBanner() {
+  const box = $("bannerBox");
+  const customImg = (CONFIG.BANNER_IMG_URL || "").trim();
+  const useCustom = customImg && (!CONFIG.BANNER_ONLY_HOME || state.tab === "Home");
+  const item = useCustom ? buildCustomBannerGroup() : (state.banners.find((b) => b.bannerType === state.tab) || state.banners[0]);
+  if (!item) { box.style.display = "none"; return; }
+  box.style.display = "";
+  const bannerImg = useCustom ? safeProtocolUrl(customImg) : (item.img || CONFIG.FALLBACK_BANNER);
+  const srcLabels = (item.variants || []).map((v) => v.sourceName).filter(Boolean).join(" / ");
+  const tagText = useCustom ? (CONFIG.BANNER_CUSTOM_TAG || "18/11/2026") : ([item.bannerType, item.year, srcLabels].filter(Boolean).join(" • ") || "Nổi bật");
+  const headingText = useCustom ? (CONFIG.BANNER_CUSTOM_TITLE || "milo 💗 olvantine") : (item.name || "Banner");
+
+  box.innerHTML = `
+    <img class="banner-bg" src="${esc(bannerImg)}" alt="" aria-hidden="true" onerror="this.src='${esc(CONFIG.FALLBACK_BANNER)}'" />
+    <img class="banner-main" src="${esc(bannerImg)}" alt="${esc(headingText)}" fetchpriority="high" decoding="async" onerror="this.src='${esc(CONFIG.FALLBACK_BANNER)}'" />
+    <div class="banner-overlay">
+      <span class="banner-tag">${esc(tagText)}</span>
+      <h3>${esc(headingText)}</h3>
+      <div class="btns"><button class="btn primary" id="bPlay">Phát ngay</button><button class="btn" id="bInfo">Chi tiết</button></div>
+    </div>`;
+  $("bPlay").onclick = () => useCustom ? playGroup(item) : playGroup(item, (hist.find((h) => h.uid === item.uid) || {}).ep || 0, item.selectedIdx || 0);
+  $("bInfo").onclick = () => openDetail(item);
+}
+
+function createMovieCard(m, opts = {}) {
+  const { withProgress = false, removableHistory = false, removableFavorite = false, removableNyFavorite = false, rank = 0 } = opts;
+  const c = document.createElement("div"); c.className = "movie-card"; c.tabIndex = 0;
+  const vr = getActiveVariant(m);
+  let bar = "";
+  if (withProgress) {
+    const h = hist.find((x) => x.uid === m.uid);
+    const epObj = vr?.episodes?.[h?.ep || 0];
+    const url = epObj ? (epObj.m3u8 || epObj.video) : vr?.video;
+    const k = url ? hash(url) : "", p = pendingProgressMap.get(k)?.time ?? ls.get(k, 0), d = pendingProgressMap.get(k)?.duration ?? ls.get(k + "_d", 0);
+    if (p && d) bar = `<div class="bar"><i style="width:${Math.min(100, (p / d) * 100)}%"></i></div>`;
+  }
+  const badgeText = (m.variants && m.variants.length > 1) ? `${m.variants.length} nguồn` : (vr?.sourceName || "");
+  const badge = badgeText ? `<span class="src-badge">${esc(badgeText)}</span>` : "";
+
+  let leftBadgeHtml = "";
+  if (removableHistory) leftBadgeHtml = `<button type="button" class="remove-hist-btn" title="Xóa khỏi Xem tiếp" aria-label="Xóa khỏi Xem tiếp">✕</button>`;
+  else if (removableFavorite) leftBadgeHtml = `<button type="button" class="remove-hist-btn" title="Xóa khỏi Danh sách" aria-label="Xóa khỏi Danh sách">✕</button>`;
+  else if (removableNyFavorite) leftBadgeHtml = `<button type="button" class="remove-hist-btn" title="Xóa khỏi Phim của ovaltine" aria-label="Xóa khỏi Phim của ovaltine">✕</button>`;
+  else if (rank > 0) {
+    const topCls = rank === 1 ? " top-1" : rank === 2 ? " top-2" : rank === 3 ? " top-3" : "";
+    leftBadgeHtml = `<span class="rank-badge${topCls}">${rank <= 3 ? `TOP ${rank}` : `#${rank}`}</span>`;
+  }
+
+  const posterSrc = getCardPosterUrl(m.img);
+  const rawPosterSrc = safeProtocolUrl(m.img || CONFIG.FALLBACK_IMG);
+  c.innerHTML = `${leftBadgeHtml}${badge}<img src="${esc(posterSrc)}" alt="" loading="lazy" decoding="async" onerror="if(this.src!=='${esc(rawPosterSrc)}'){this.src='${esc(rawPosterSrc)}';}else{this.src='${esc(CONFIG.FALLBACK_IMG)}';}" /><div class="movie-title">${esc(m.name || "Không tên")}</div>${bar}`;
+
+  const rmBtn = c.querySelector(".remove-hist-btn");
+  if (rmBtn) {
+    rmBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (removableHistory) removeFromHistory(m);
+      else if (removableFavorite) { toggleFav(m); renderCurrentView(); }
+      else if (removableNyFavorite) { toggleNyFav(m); renderCurrentView(); }
+    };
+  }
+  const open = () => openDetail(m);
+  c.onclick = open; c.onkeydown = (e) => { if (e.key === "Enter") open(); };
+  return c;
+}
+
+function bindRowSliderNav(rowEl, prevBtn, nextBtn) {
+  if (!rowEl || !prevBtn || !nextBtn) return;
+  const updateState = () => {
+    const maxScroll = Math.max(0, rowEl.scrollWidth - rowEl.clientWidth);
+    prevBtn.disabled = rowEl.scrollLeft <= 6;
+    nextBtn.disabled = maxScroll <= 6 || rowEl.scrollLeft >= maxScroll - 6;
+  };
+  const scrollStep = (dir) => rowEl.scrollBy({ left: dir * Math.max(280, Math.round(rowEl.clientWidth * 0.82)), behavior: "smooth" });
+  prevBtn.onclick = () => scrollStep(-1); nextBtn.onclick = () => scrollStep(1);
+  rowEl.addEventListener("scroll", updateState, { passive: true });
+  requestAnimationFrame(updateState);
+}
+
+function addTrendingSection(container) {
+  const isWeek = state.trendingPeriod === "week";
+  const rawList = isWeek ? state.trendingWeek : state.trendingMonth;
+  const updatedTs = isWeek ? state.trendingUpdatedAt.week : state.trendingUpdatedAt.month;
+  const filteredList = state.tab === "Tv Show" ? rawList.filter((m) => m.type === "Phim Bộ / TV") : state.tab === "Movie" ? rawList.filter((m) => m.type === "Phim Lẻ") : rawList;
+
+  const sec = document.createElement("div"); sec.className = "section";
+  sec.innerHTML = `
+    <div class="section-header">
+      <div class="section-title-group">
+        <div class="section-title">Phim thịnh hành • Hot ${isWeek ? "tuần" : "tháng"}</div>
+        ${updatedTs ? `<span class="sync-pill">Tự động cập nhật • ${fmtClock(updatedTs)}</span>` : ""}
+      </div>
+      <div class="section-controls">
+        <div class="period-switch">
+          <button type="button" class="period-btn${isWeek ? " active" : ""}" data-period="week">🔥 Hot Tuần</button>
+          <button type="button" class="period-btn${!isWeek ? " active" : ""}" data-period="month">🏆 Hot Tháng</button>
+        </div>
+        <div class="row-nav">
+          <button type="button" class="row-nav-btn" data-dir="prev" aria-label="Xem phim trước">‹</button>
+          <button type="button" class="row-nav-btn" data-dir="next" aria-label="Xem phim đằng sau">›</button>
+        </div>
+      </div>
+    </div>
+    <div class="row" id="trendingRow"></div>`;
+
+  sec.querySelectorAll("[data-period]").forEach((btn) => {
+    btn.onclick = () => {
+      if (btn.dataset.period === state.trendingPeriod) return;
+      state.trendingPeriod = btn.dataset.period;
+      refreshTrendingData(state.trendingPeriod, { force: false, silent: false });
+      renderCurrentView();
+    };
+  });
+
+  const row = sec.querySelector("#trendingRow"), prevBtn = sec.querySelector('[data-dir="prev"]'), nextBtn = sec.querySelector('[data-dir="next"]');
+  if (state.trendingLoading && !filteredList.length) {
+    for (let i = 0; i < 6; i++) {
+      const card = document.createElement("div"); card.className = "skel-card";
+      card.innerHTML = `<div class="skel-poster"></div><div class="skel-line"></div>`; row.appendChild(card);
+    }
+    bindRowSliderNav(row, prevBtn, nextBtn); container.appendChild(sec); return;
+  }
+
+  const displayList = filteredList.length ? filteredList : state.movies.slice(0, 12);
+  if (!displayList.length) return;
+  const frag = document.createDocumentFragment();
+  displayList.forEach((m, idx) => frag.appendChild(createMovieCard(m, { rank: idx + 1 })));
+  row.appendChild(frag);
+  bindRowSliderNav(row, prevBtn, nextBtn);
+  container.appendChild(sec);
+}
+
+function addRow(container, title, items, opts = {}) {
+  const { withProgress = false, expandGrid = false, removableHistory = false, onClearAll = null } = opts;
+  if (!items.length) return;
+  const sec = document.createElement("div"); sec.className = "section";
+  sec.innerHTML = `
+    <div class="section-header">
+      <div class="section-title">${esc(title)}</div>
+      <div class="section-controls">
+        ${onClearAll ? `<button type="button" class="clear-row-btn">Xóa tất cả</button>` : ""}
+        ${!expandGrid ? `<div class="row-nav"><button type="button" class="row-nav-btn" data-dir="prev" aria-label="Sang trái">‹</button><button type="button" class="row-nav-btn" data-dir="next" aria-label="Sang phải">›</button></div>` : ""}
+      </div>
+    </div>
+    <div class="row${expandGrid ? " expanded-grid" : ""}"></div>`;
+  if (onClearAll) sec.querySelector(".clear-row-btn").onclick = onClearAll;
+  const row = sec.querySelector(".row"), frag = document.createDocumentFragment();
+  items.forEach((m) => frag.appendChild(createMovieCard(m, { withProgress, removableHistory })));
+  row.appendChild(frag);
+  if (!expandGrid) bindRowSliderNav(row, sec.querySelector('[data-dir="prev"]'), sec.querySelector('[data-dir="next"]'));
+  container.appendChild(sec);
+}
+
+function renderSkeletonSections(container) {
+  for (let s = 0; s < 2; s++) {
+    const sec = document.createElement("div"); sec.className = "section";
+    sec.innerHTML = `<div class="section-header"><div class="section-title">${s === 0 ? "Phim thịnh hành" : "Phim mới cập nhật"}</div></div><div class="row"></div>`;
+    const row = sec.querySelector(".row");
+    for (let i = 0; i < 6; i++) {
+      const card = document.createElement("div"); card.className = "skel-card";
+      card.innerHTML = `<div class="skel-poster"></div><div class="skel-line"></div>`; row.appendChild(card);
+    }
+    container.appendChild(sec);
+  }
+}
+
+function renderLoadMore() {
+  const wrap = $("loadMoreWrap"), btn = $("loadMoreBtn");
+  const show = state.view === "home" && state.hasMore && !state.search.trim() && state.genre === "all";
+  wrap.hidden = !show; btn.disabled = state.loadingMore;
+  btn.textContent = state.loadingMore ? "Đang tải thêm..." : "Tải thêm phim";
+}
+
+function renderFavoritesPage() {
+  const box = $("favoritesResultsContainer"); box.innerHTML = "";
+  const all = getAllKnownMovies();
+  const favoriteMovies = favs.map((u) => all.find((m) => m.uid === u)).filter(Boolean);
+  $("favoritesSub").textContent = favoriteMovies.length ? `Đang hiển thị ${favoriteMovies.length} phim yêu thích của ${getActiveProfile().name}` : `Chưa có phim nào trong danh sách của ${getActiveProfile().name}`;
+  if (!favoriteMovies.length) {
+    box.innerHTML = `<div class="empty" style="max-width:none"><div>Danh sách của <b>${esc(getActiveProfile().name)}</b> đang trống. Hãy mở một bộ phim và bấm <b>+ Danh sách</b>.</div><button type="button" class="btn primary" id="emptyGoHomeBtn">Khám phá phim</button></div>`;
+    const goHome = box.querySelector("#emptyGoHomeBtn");
+    if (goHome) goHome.onclick = () => navigateTo("home");
+    return;
+  }
+  const grid = document.createElement("div"); grid.className = "movie-grid";
+  const frag = document.createDocumentFragment();
+  favoriteMovies.forEach((m) => frag.appendChild(createMovieCard(m, { removableFavorite: true })));
+  grid.appendChild(frag); box.appendChild(grid);
+}
+
+function renderOvaltinePage() {
+  const box = $("ovaltineResultsContainer"); box.innerHTML = "";
+  const all = getAllKnownMovies();
+  const nyMovies = nyFavs.map((u) => all.find((m) => m.uid === u)).filter(Boolean);
+  $("ovaltineSub").textContent = nyMovies.length ? `Đang hiển thị ${nyMovies.length} phim yêu thích của ovaltine` : "Chưa có phim nào được chọn trong mục Phim của ny";
+  if (!nyMovies.length) {
+    box.innerHTML = `<div class="empty" style="max-width:none"><div>Chưa có phim nào trong <b>Phim của ovaltine</b>. Mở chi tiết phim và bấm <b>💗 Phim của ny</b>.</div><button type="button" class="btn primary" id="nyEmptyGoHomeBtn">Khám phá phim</button></div>`;
+    const goHome = box.querySelector("#nyEmptyGoHomeBtn");
+    if (goHome) goHome.onclick = () => navigateTo("home");
+    return;
+  }
+  const grid = document.createElement("div"); grid.className = "movie-grid";
+  const frag = document.createDocumentFragment();
+  nyMovies.forEach((m) => frag.appendChild(createMovieCard(m, { removableNyFavorite: true })));
+  grid.appendChild(frag); box.appendChild(grid);
+}
+
+function renderHomeCategories() {
+  const box = $("categoriesContainer"); box.innerHTML = "";
+  if (state.genre !== "all") {
+    const activeFilter = QUICK_FILTERS.find((f) => f.id === state.genre);
+    if (state.genreLoading) { renderSkeletonSections(box); renderLoadMore(); return; }
+    const list = Array.isArray(state.genreMovies) ? state.genreMovies : [];
+    const header = document.createElement("div"); header.className = "subpage-bar"; header.style.borderBottom = "0";
+    header.innerHTML = `<div><div class="subpage-title">Danh mục: ${esc(activeFilter?.label || "")}</div><div class="subpage-sub">Tìm thấy ${list.length} phim phù hợp</div></div>`;
+    box.appendChild(header);
+    if (!list.length) box.insertAdjacentHTML("beforeend", `<div class="empty" style="max-width:none">Chưa có phim phù hợp với bộ lọc này.</div>`);
+    else {
+      const grid = document.createElement("div"); grid.className = "movie-grid";
+      const frag = document.createDocumentFragment();
+      list.forEach((m) => frag.appendChild(createMovieCard(m)));
+      grid.appendChild(frag); box.appendChild(grid);
+    }
+    renderLoadMore(); return;
+  }
+
+  if (state.initialLoading && !state.movies.length) { renderSkeletonSections(box); renderLoadMore(); return; }
+
+  const all = getAllKnownMovies();
+  const frag = document.createDocumentFragment();
+  const wrapFrag = (fn) => { const t = document.createElement("div"); fn(t); while (t.firstChild) frag.appendChild(t.firstChild); };
+
+  const continueList = hist.map((h) => all.find((m) => m.uid === h.uid)).filter(Boolean);
+  wrapFrag((tBox) => addRow(tBox, `Xem tiếp (${getActiveProfile().name})`, continueList, { withProgress: true, removableHistory: true, onClearAll: continueList.length > 1 ? clearAllHistory : null }));
+  wrapFrag((tBox) => addTrendingSection(tBox));
+
+  const tabFilteredMovies = state.tab === "Tv Show" ? state.movies.filter((m) => m.type === "Phim Bộ / TV") : state.tab === "Movie" ? state.movies.filter((m) => m.type === "Phim Lẻ") : state.movies;
+  const types = [...MOVIE_TYPES, ...new Set(tabFilteredMovies.map((m) => m.type))].filter((t, i, a) => a.indexOf(t) === i);
+  types.forEach((t) => {
+    const itemsByType = tabFilteredMovies.filter((m) => m.type === t);
+    wrapFrag((tBox) => addRow(tBox, t, itemsByType, { expandGrid: state.expandedGrid }));
+  });
+
+  if (!frag.childNodes.length) box.innerHTML = `<div class="empty" style="max-width:none">Không tải được phim từ các nguồn API và không có dữ liệu dự phòng.</div>`;
+  else box.appendChild(frag);
+  renderLoadMore();
+}
+
+function renderSearchPage() {
+  const rawQ = state.search.trim(), q = rawQ.toLowerCase();
+  const box = $("searchResultsContainer"); box.innerHTML = "";
+  $("searchPageTitle").textContent = `Kết quả tìm kiếm cho "${rawQ}"`;
+
+  const localMatches = state.movies.filter((m) => m.name.toLowerCase().includes(q) || (m.originName && m.originName.toLowerCase().includes(q)));
+  const list = Array.isArray(state.searchResults) ? mergeIntoGroups(localMatches, state.searchResults.flatMap((g) => g.variants || [g])) : localMatches;
+
+  if (state.searching && !list.length) {
+    $("searchPageSub").textContent = "Đang tìm trên các nguồn phim...";
+    box.innerHTML = `<div class="empty" style="max-width:none">Đang tìm kiếm phim trên các nguồn...</div>`;
+    return;
+  }
+  $("searchPageSub").textContent = state.searching ? `Đã tìm thấy ${list.length} phim — đang quét thêm nguồn...` : `Tìm thấy ${list.length} phim phù hợp`;
+  if (!list.length) { box.innerHTML = `<div class="empty" style="max-width:none">Không tìm thấy phim nào khớp với "${esc(rawQ)}".</div>`; return; }
+
+  const grid = document.createElement("div"); grid.className = "movie-grid";
+  const frag = document.createDocumentFragment();
+  list.forEach((m) => frag.appendChild(createMovieCard(m)));
+  grid.appendChild(frag); box.appendChild(grid);
+}
+
+function renderCurrentView() {
+  updateNavBadges();
+  $("homeView").hidden = state.view !== "home";
+  $("favoritesView").hidden = state.view !== "favorites";
+  $("ovaltineView").hidden = state.view !== "ovaltine";
+  $("searchView").hidden = state.view !== "search";
+
+  if (state.view === "favorites") renderFavoritesPage();
+  else if (state.view === "ovaltine") renderOvaltinePage();
+  else if (state.view === "search") renderSearchPage();
+  else renderHomeCategories();
+  renderLoadMore();
+}
+
+function navigateTo(nextView, { syncHash = true } = {}) {
+  state.view = nextView;
+  if (nextView !== "search") {
+    state.search = ""; state.searchResults = null; state.searching = false;
+    clearTimeout(searchTimer);
+    if ($("searchInput")) $("searchInput").value = "";
+  }
+  if (syncHash) {
+    const targetHash = nextView === "favorites" ? "#favorites" : nextView === "ovaltine" ? "#ovaltine" : nextView === "search" ? "#search" : "#home";
+    if (location.hash !== targetHash) history.pushState({ view: nextView }, "", targetHash);
+  }
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearSearchAndGoHome() {
+  state.tab = "Home"; state.genre = "all"; state.genreMovies = null;
+  ls.set("ms_last_tab", "Home"); ls.set("ms_last_genre", "all");
+  renderBannerTabs(); renderBanner(); renderGenreBar(); navigateTo("home");
+}
+
+$("brandHome").onclick = (e) => { e.preventDefault(); clearSearchAndGoHome(); };
+$("openFavoritesPageBtn").onclick = () => navigateTo("favorites");
+$("openOvaltinePageBtn").onclick = () => navigateTo("ovaltine");
+$("favBackHomeBtn").onclick = () => navigateTo("home");
+$("ovaltineBackHomeBtn").onclick = () => navigateTo("home");
+$("backHomeBtn").onclick = () => navigateTo("home");
+
+$("dockHomeBtn").onclick = () => navigateTo("home");
+$("dockPartyBtn").onclick = () => { ensurePeerLib().catch(() => {}); $("partyModal").classList.add("open"); };
+$("dockFavBtn").onclick = () => navigateTo("favorites");
+$("dockNyBtn").onclick = () => navigateTo("ovaltine");
+
+$("openPartyBtn").onclick = () => { ensurePeerLib().catch(() => {}); $("partyModal").classList.add("open"); };
+$("closePartyBtn").onclick = () => $("partyModal").classList.remove("open");
+$("partyModal").onclick = (e) => { if (e.target.id === "partyModal") e.target.classList.remove("open"); };
+$("createRoomBtn").onclick = initHostRoom;
+$("joinRoomBtn").onclick = () => initJoinRoom($("joinRoomInput").value);
+$("leaveRoomBtn").onclick = leavePartyRoom;
+$("copyRoomBtn").onclick = () => {
+  if (!party.roomCode) return;
+  navigator.clipboard?.writeText(party.roomCode).catch(() => {});
+  showSeekToast(`Đã copy mã: ${party.roomCode}`);
+};
+
+$("exportBackupBtn").onclick = () => {
+  const txt = buildBackupPayload(); $("backupTextarea").value = txt;
+  const blob = new Blob([txt], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `milophim-${activeProfileId}-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+};
+$("copyBackupBtn").onclick = () => {
+  const txt = $("backupTextarea").value || buildBackupPayload();
+  $("backupTextarea").value = txt; navigator.clipboard?.writeText(txt).catch(() => {});
+  showSeekToast("Đã copy dữ liệu sao lưu");
+};
+$("importBackupBtn").onclick = () => {
+  try { restoreBackupPayload($("backupTextarea").value); showSeekToast("Khôi phục dữ liệu thành công!"); }
+  catch (e) { alert("Không thể khôi phục: " + e.message); }
+};
+
+window.addEventListener("popstate", () => {
+  if (location.hash === "#favorites") state.view = "favorites";
+  else if (location.hash === "#ovaltine") state.view = "ovaltine";
+  else if (location.hash === "#search" && state.search.trim()) state.view = "search";
+  else state.view = "home";
+  renderCurrentView();
+});
+
+$("loadMoreBtn").onclick = async () => {
+  if (state.loadingMore || !state.hasMore) return;
+  state.loadingMore = true; renderLoadMore();
+  try {
+    const next = await loadMultiSourcesPage(state.page + 1);
+    state.movies = mergeIntoGroups(state.movies, next.movies);
+    state.page += 1; state.hasMore = next.hasMore; state.expandedGrid = true;
+  } catch (e) { console.warn("Lỗi tải thêm trang:", e); }
+  finally { state.loadingMore = false; renderCurrentView(); }
+};
+
+$("closePlayerBtn").onclick = closePlayer;
+document.addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+  if (e.key === "Escape") {
+    if ($("detail").classList.contains("open")) $("detail").classList.remove("open");
+    else if ($("partyModal").classList.contains("open")) $("partyModal").classList.remove("open");
+    else if ($("profileModal").classList.contains("open")) $("profileModal").classList.remove("open");
+    else if ($("player").classList.contains("open")) closePlayer();
+    return;
+  }
+  if ($("player").classList.contains("open")) {
+    const v = $("videoEl"); if (!v) return;
+    if (e.code === "Space" || e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (v.paused) { v.play().catch(() => {}); broadcastParty({ type: "play", time: v.currentTime }); }
+      else { v.pause(); broadcastParty({ type: "pause", time: v.currentTime }); }
+    } else if (e.key === "ArrowLeft") { e.preventDefault(); if (v._seekBy) v._seekBy(-10); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); if (v._seekBy) v._seekBy(10); }
+    else if (e.key.toLowerCase() === "m") $("ctrlMuteBtn").click();
+    else if (e.key.toLowerCase() === "f") $("ctrlFsBtn").click();
+  }
+});
+
+$("searchInput").addEventListener("focus", renderSearchHistoryPop);
+$("searchInput").addEventListener("blur", () => setTimeout(() => $("searchHistoryPop").classList.remove("open"), 120));
+$("searchInput").oninput = (e) => {
+  state.search = e.target.value;
+  const trimmed = state.search.trim();
+  if (!trimmed) {
+    state.searchResults = null; state.searching = false; clearTimeout(searchTimer);
+    if (state.view === "search") state.view = "home";
+    renderCurrentView(); return;
+  }
+  state.view = "search";
+  const lower = trimmed.toLowerCase();
+  if (searchCache.has(lower)) {
+    state.searching = false; state.searchResults = searchCache.get(lower);
+    renderCurrentView(); return;
+  }
+  state.searching = true; renderCurrentView();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    saveSearchKeyword(trimmed);
+    const res = await searchAllSources(trimmed);
+    if (state.search.trim() === trimmed) {
+      state.searching = false; state.searchResults = Array.isArray(res) ? res : [];
+      renderCurrentView();
+    }
+  }, 240);
+};
+
+(async () => {
+  initBrandLogo();
+  initPWA();
+  startAutoTrendingUpdater();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  const savedTab = ls.get("ms_last_tab", "Home");
+  if (BANNER_TYPES.includes(savedTab)) state.tab = savedTab;
+  const savedGenre = ls.get("ms_last_genre", "all");
+  if (QUICK_FILTERS.some((f) => f.id === savedGenre)) state.genre = savedGenre;
+
+  if (location.hash === "#favorites") state.view = "favorites";
+  else if (location.hash === "#ovaltine") state.view = "ovaltine";
+  renderBannerTabs(); renderBanner(); renderGenreBar(); renderCurrentView();
+
+  let hasRenderedFreshMovies = false;
+  const data = await loadMultiSourcesPage(1, (partial) => {
+    if (!partial.movies.length) return;
+    hasRenderedFreshMovies = true;
+    state.initialLoading = false;
+    state.banners = partial.banners;
+    state.movies = mergeIntoGroups([], partial.movies);
+    state.page = 1;
+    state.hasMore = partial.hasMore;
+    renderBanner();
+    if (state.view === "home" && !$("player").classList.contains("open")) renderCurrentView();
+  });
+
+  state.initialLoading = false;
+  if (data.movies.length || data.banners.length) {
+    state.banners = data.banners;
+    state.movies = mergeIntoGroups([], data.movies);
+    state.page = 1;
+    state.hasMore = data.hasMore;
+    saveHomeCacheSnapshot();
+  } else if (!hasRenderedFreshMovies && !state.movies.length) {
+    const fb = await loadFallbackJson();
+    state.banners = fb.banners; state.movies = fb.movies; state.hasMore = false;
+  }
+  renderBannerTabs(); renderBanner(); renderCurrentView();
+
+  fetchTrendingForPeriod("week").then((weekTrending) => {
+    if (!weekTrending.length) return;
+    state.trendingWeek = weekTrending;
+    state.trendingUpdatedAt.week = Date.now();
+    saveHomeCacheSnapshot();
+    if (state.view === "home" && !$("player").classList.contains("open")) renderCurrentView();
+  });
+})();
+</script>
+</body>
+</html>
