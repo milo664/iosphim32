@@ -1,0 +1,14 @@
+{
+  "appId": "com.milo.milophim",
+  "appName": "MILOPHIM",
+  "webDir": "www",
+  "server": {
+    "iosScheme": "capacitor",
+    "allowNavigation": ["*"]
+  },
+  "ios": {
+    "contentInset": "always",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true
+  }
+}

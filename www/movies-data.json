@@ -1,0 +1,42 @@
+{
+  "banners": [
+    {
+      "id": 1,
+      "name": "Big Buck Bunny",
+      "img": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200",
+      "video": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "desc": "Phim hoạt hình mã nguồn mở của Blender Foundation (miễn phí, dùng tự do).",
+      "type": "Home"
+    }
+  ],
+  "movies": [
+    {
+      "id": 101,
+      "name": "Big Buck Bunny",
+      "img": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600",
+      "video": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "year": 2008,
+      "desc": "Một chú thỏ to xác bị ba con thú nghịch ngợm trêu chọc.",
+      "type": "Action Movies"
+    },
+    {
+      "id": 102,
+      "name": "Series mẫu (nhiều tập)",
+      "img": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600",
+      "year": 2010,
+      "desc": "Ví dụ phim nhiều tập: thêm mảng episodes, mỗi tập có name và video.",
+      "type": "Anime Series",
+      "episodes": [
+        { "name": "Tập 1", "video": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" },
+        { "name": "Tập 2", "video": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Luồng HLS thử nghiệm",
+      "img": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600",
+      "video": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "type": "Exciting Movies"
+    }
+  ]
+}
